@@ -1,0 +1,119 @@
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function downloadHtmlFile(filename, html) {
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+const SHEET_STYLES = `
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; max-width: 860px; margin: 0 auto; padding: 32px 24px; color: #10201f; line-height: 1.55; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #4f46e5; color: #1e293b; }
+  h3 { font-size: 15px; margin: 0 0 6px; color: #0f172a; }
+  .subtitle { color: #475569; font-size: 13px; margin: 0 0 24px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; break-inside: avoid; }
+  .meta { font-size: 12px; color: #4f46e5; font-weight: 600; margin-bottom: 6px; }
+  ul, ol { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; font-size: 13px; }
+  pre { background: #f1f5f9; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+  .answer { margin-top: 8px; padding: 8px 10px; background: #ecfdf5; border-left: 3px solid #10b981; font-size: 13px; }
+  .print-btn { float: right; padding: 8px 14px; border: 1px solid #4f46e5; background: #4f46e5; color: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  @media print { .print-btn { display: none; } body { padding: 0; } }
+`;
+
+export function downloadFormulaSheet(topics) {
+  const categories = [...new Set(topics.map((t) => t.category))];
+  const sectionsHtml = categories
+    .map((category) => {
+      const cards = topics
+        .filter((t) => t.category === category)
+        .map(
+          (t) => `
+          <div class="card">
+            <h3>${escapeHtml(t.title)} — <span style="font-weight:400;color:#475569">${escapeHtml(t.desc)}</span></h3>
+            <ul>
+              ${t.formulas.map((f) => `<li><code>${escapeHtml(f)}</code></li>`).join('')}
+            </ul>
+            ${
+              t.worked
+                ? `<div class="answer"><strong>Example:</strong> ${escapeHtml(t.worked.question)}<br/>${escapeHtml(t.worked.solution.join(' → '))}</div>`
+                : ''
+            }
+          </div>`
+        )
+        .join('');
+      return `<h2>${escapeHtml(category)}</h2>${cards}`;
+    })
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PLACE/Grid — TCS NQT Formula Sheet</title>
+  <style>${SHEET_STYLES}</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>PLACE/Grid — TCS NQT Formula Sheet</h1>
+  <p class="subtitle">${topics.length} topics across ${categories.join(', ')} • Open in browser and press Ctrl/Cmd + P to save as PDF.</p>
+  ${sectionsHtml}
+</body>
+</html>`;
+
+  downloadHtmlFile('placegrid-tcs-nqt-formula-sheet.html', html);
+}
+
+export function downloadPyqSheet(questions, label = 'All PYQs') {
+  const letters = ['A', 'B', 'C', 'D'];
+  const cardsHtml = questions
+    .map((q, idx) => {
+      const isCoding = q.category === 'Coding Round (Hands-on)';
+      const optionsHtml =
+        !isCoding && q.options
+          ? `<ol type="A">${q.options.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}</ol>
+             <div class="answer"><strong>Answer:</strong> ${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}${
+               q.explanation ? ` — ${escapeHtml(q.explanation)}` : ''
+             }</div>`
+          : `<pre>${escapeHtml(q.solution || '')}</pre>`;
+      return `
+      <div class="card">
+        <div class="meta">Q${idx + 1} • ${escapeHtml(q.category)} • ${escapeHtml(q.difficulty)}</div>
+        <h3>${escapeHtml(q.question)}</h3>
+        ${optionsHtml}
+      </div>`;
+    })
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PLACE/Grid — TCS NQT Practice Set (${escapeHtml(label)})</title>
+  <style>${SHEET_STYLES}</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>PLACE/Grid — TCS NQT PYQ Practice Set</h1>
+  <p class="subtitle">${escapeHtml(label)} • ${questions.length} questions with solutions • Press Ctrl/Cmd + P to save as PDF.</p>
+  ${cardsHtml}
+</body>
+</html>`;
+
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
+  downloadHtmlFile(`placegrid-tcs-nqt-pyq-${slug}.html`, html);
+}

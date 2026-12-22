@@ -1,0 +1,26 @@
+export function readStorage(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or privacy-mode errors
+  }
+}
+
+export function readSet(key) {
+  const items = readStorage(key, []);
+  return new Set(Array.isArray(items) ? items : []);
+}
+
+export function writeSet(key, set) {
+  writeStorage(key, Array.from(set));
+}
