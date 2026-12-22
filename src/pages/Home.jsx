@@ -70,8 +70,6 @@ export default function Home() {
         <div className="hero-inner">
           <div className="hero-text">
             <h1 className="hero-title">
-              Rise from the ashes.
-              <br />
               <span className="highlight">Master the fundamentals, conquer the summit.</span>
             </h1>
             <p className="hero-subtitle">
