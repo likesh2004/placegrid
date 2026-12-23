@@ -51,8 +51,8 @@ const FEATURES = [
   {
     num: '05',
     title: 'AI Literacy Mock Studio',
-    badge: `${AI_ALL_QUESTIONS.length} MCQs · Core + Hard v2`,
-    desc: 'AI Literacy practice across 4 syllabus pillars with Practice and timed Exam modes, flagging, shuffle, distractor breakdowns, and PDF export.',
+    badge: `${AI_ALL_QUESTIONS.length} MCQs · Bank + Core + Hard`,
+    desc: 'AI Literacy practice across 4 syllabus pillars combining the 100-MCQ Practice Bank, Core Mock (20), and Hard v2 (20) with timed exam mode, flagging, shuffle, distractor breakdowns, and PDF export.',
     to: '/ai-literacy',
   },
 ];
@@ -72,7 +72,7 @@ const STUDY_STEPS = [
   },
   {
     title: 'Master AI Literacy scenarios',
-    desc: 'Clear Core Foundations (20 MCQs) first, then tackle Hard v2 (20 MCQs) with multi-statement questions and why-others-fail notes.',
+    desc: 'Build fluency with the 100-MCQ Practice Bank and Core Mock (20), then tackle Hard v2 (20) multi-statement traps with why-others-fail notes.',
   },
 ];
 
@@ -91,7 +91,7 @@ export default function Home() {
             </h1>
             <p className="hero-subtitle">
               Aptitude guides, previous year questions, timed mock exams, printable
-              formula sheets, and a full 40-MCQ AI Literacy studio — unified in one
+              formula sheets, a 100-MCQ Technical Assessment, and a {AI_ALL_QUESTIONS.length}-MCQ AI Literacy studio — unified in one
               fast, distraction-free workspace.
             </p>
             <div className="hero-buttons">
@@ -99,7 +99,7 @@ export default function Home() {
                 Start Mock Exam →
               </Link>
               <Link to="/ai-literacy" className="btn btn-lg btn-outline">
-                Try AI Literacy (40)
+                Try AI Literacy ({AI_ALL_QUESTIONS.length})
               </Link>
             </div>
           </div>
@@ -245,8 +245,8 @@ function AiPreviewPanel() {
         &ldquo;ERR_AUTH_4091&rdquo;. Which upgrade targets this failure?
       </p>
       <div className="showcase-tags">
-        <span className="badge badge-tag">Core + Hard v2</span>
-        <span className="badge badge-hard">40 MCQs</span>
+        <span className="badge badge-tag">Bank + Core + Hard</span>
+        <span className="badge badge-hard">{AI_ALL_QUESTIONS.length} MCQs</span>
       </div>
       <button
         type="button"

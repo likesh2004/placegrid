@@ -120,6 +120,7 @@ export function downloadPyqSheet(questions, label = 'All PYQs') {
 
 export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy') {
   const letters = ['A', 'B', 'C', 'D'];
+  const renderCode = (text) => escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
   const cardsHtml = questions
     .map((q, idx) => {
       const statementsHtml = q.statements?.length
@@ -137,12 +138,13 @@ export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy
       return `
       <div class="card">
         <div class="meta">Q${idx + 1} • ${escapeHtml(q.difficulty)} • ${escapeHtml(q.pillarName)} • ${escapeHtml(q.type)}</div>
-        <h3>${escapeHtml(q.question)}</h3>
+        <h3>${renderCode(q.question)}</h3>
         ${statementsHtml}
         ${optionsHtml}
         <div class="answer">
-          <strong>Answer: ${letters[q.answer]}.</strong> ${escapeHtml(ansText)}<br/>
-          ${escapeHtml(q.explanation)}
+          <strong>Answer: ${letters[q.answer]}.</strong> ${escapeHtml(ansText)}${
+            q.explanation ? `<br/>${escapeHtml(q.explanation)}` : ''
+          }
           ${notesHtml}
         </div>
       </div>`;

@@ -1,3 +1,7 @@
+import { AI_BANK_QUESTIONS } from './aiLiteracyBank.js';
+
+export { AI_BANK_QUESTIONS };
+
 export const AI_PILLARS = [
   { id: 'all', label: 'All Topics', short: 'All' },
   { id: 1, label: '1. AI Foundations', short: 'Foundations', full: '1. AI Foundations & Generative AI' },
@@ -7,7 +11,8 @@ export const AI_PILLARS = [
 ];
 
 export const AI_SETS = [
-  { id: 'all', label: 'Combined', subtitle: 'Core + Hard v2', minutes: 45 },
+  { id: 'all', label: 'Combined', subtitle: 'All 3 sets', minutes: 105 },
+  { id: 'bank', label: 'Practice Bank', subtitle: 'Shuffled Q1–Q100', minutes: 60 },
   { id: 'core', label: 'Core Mock', subtitle: 'Standard scenarios', minutes: 20 },
   { id: 'hard', label: 'Hard v2', subtitle: 'Tricky distractors', minutes: 25 },
 ];
@@ -1050,4 +1055,8 @@ export const AI_HARD_QUESTIONS = [
   },
 ];
 
-export const AI_ALL_QUESTIONS = [...AI_CORE_QUESTIONS, ...AI_HARD_QUESTIONS];
+export const AI_ALL_QUESTIONS = [
+  ...AI_BANK_QUESTIONS,
+  ...AI_CORE_QUESTIONS,
+  ...AI_HARD_QUESTIONS,
+];

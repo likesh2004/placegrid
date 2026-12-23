@@ -20,7 +20,7 @@ const PLATFORM_FEATURES = [
   },
   {
     title: 'AI Literacy Studio',
-    desc: '40 AI Literacy MCQs across 4 pillars combining Core scenarios and Hard v2 distractor breakdowns.',
+    desc: '140 AI Literacy MCQs across 4 pillars combining the Practice Bank (100), Core Mock (20), and Hard v2 (20) distractor breakdowns.',
   },
 ];
 
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: 'What is included in the AI Literacy module?',
-    a: 'It combines 20 Core scenario MCQs and 20 Hard v2 multi-statement/distractor MCQs across AI Foundations, Prompting & Tools, RAG & Agents, and Responsible AI — with timed exam mode, flagging, shuffle, and PDF export.',
+    a: 'It combines a 100-MCQ Practice Bank, 20 Core scenario MCQs, and 20 Hard v2 multi-statement/distractor MCQs (140 total) across AI Foundations, Prompting & Tools, RAG & Agents, and Responsible AI — with timed exam mode, flagging, shuffle, and PDF export.',
   },
   {
     q: 'How do I save formula or practice sheets as PDF?',

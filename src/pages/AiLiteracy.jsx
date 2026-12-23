@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   AI_PILLARS,
   AI_SETS,
+  AI_BANK_QUESTIONS,
   AI_CORE_QUESTIONS,
   AI_HARD_QUESTIONS,
   AI_ALL_QUESTIONS,
@@ -22,9 +23,24 @@ function cloneQuestions(list) {
 }
 
 function getBaseSet(setId) {
+  if (setId === 'bank') return AI_BANK_QUESTIONS;
   if (setId === 'core') return AI_CORE_QUESTIONS;
   if (setId === 'hard') return AI_HARD_QUESTIONS;
   return AI_ALL_QUESTIONS;
+}
+
+function renderFormattedText(text) {
+  const parts = String(text).split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code key={idx} className="ai-inline-code">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
 }
 
 function shuffleWithOptions(list) {
@@ -63,6 +79,7 @@ export default function AiLiteracy() {
   const [flagged, setFlagged] = useState(new Set());
   const [submitted, setSubmitted] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [navExpanded, setNavExpanded] = useState(true);
   const [timeLeft, setTimeLeft] = useState(AI_SETS[0].minutes * 60);
   const [timeUp, setTimeUp] = useState(false);
   const [bestScores, setBestScores] = useState(() => readStorage(BEST_KEY, {}));
@@ -239,7 +256,7 @@ export default function AiLiteracy() {
               <span className="section-eyebrow">Assessment Practice · 4 Syllabus Pillars</span>
               <h1 className="ai-title">AI Literacy Mock Studio</h1>
               <p className="ai-subtitle">
-                Practice 40 scenario-based MCQs combining Core Foundations (20) and Hard v2 plausible-distractor questions (20).
+                {AI_ALL_QUESTIONS.length} scenario-based MCQs across 4 pillars combining the Practice Bank ({AI_BANK_QUESTIONS.length}), Core Mock ({AI_CORE_QUESTIONS.length}), and Hard v2 ({AI_HARD_QUESTIONS.length}).
               </p>
             </div>
             <div className="ai-header-right">
@@ -360,6 +377,13 @@ export default function AiLiteracy() {
                   ? `Score: ${correctCount} / ${submitted ? questions.length : answeredCount}`
                   : 'Exam in progress'}
               </span>
+              <button
+                type="button"
+                className="ai-nav-toggle"
+                onClick={() => setNavExpanded((prev) => !prev)}
+              >
+                {navExpanded ? 'Hide Grid' : 'Show Grid'}
+              </button>
             </div>
           </div>
 
@@ -370,33 +394,35 @@ export default function AiLiteracy() {
             />
           </div>
 
-          <div className="ai-qnav">
-            {visibleQuestions.map((q, idx) => {
-              const qChosen = answers[q.id];
-              const isFlagged = flagged.has(q.id);
-              const isCurrent = idx === safeIndex && !showResults;
-              const isRevealed = (mode === 'practice' && qChosen !== undefined) || submitted;
-              let stateCls = '';
-              if (isRevealed) stateCls = qChosen === q.answer ? 'correct' : 'wrong';
-              else if (qChosen !== undefined) stateCls = 'answered';
+          {navExpanded && (
+            <div className="ai-qnav ai-qnav-scroll">
+              {visibleQuestions.map((q, idx) => {
+                const qChosen = answers[q.id];
+                const isFlagged = flagged.has(q.id);
+                const isCurrent = idx === safeIndex && !showResults;
+                const isRevealed = (mode === 'practice' && qChosen !== undefined) || submitted;
+                let stateCls = '';
+                if (isRevealed) stateCls = qChosen === q.answer ? 'correct' : 'wrong';
+                else if (qChosen !== undefined) stateCls = 'answered';
 
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  className={`ai-qnav-btn ${stateCls} ${isCurrent ? 'current' : ''} ${isFlagged ? 'flagged' : ''}`}
-                  onClick={() => {
-                    setCurrentIndex(idx);
-                    setShowResults(false);
-                  }}
-                  title={isFlagged ? `Question ${idx + 1} (Flagged)` : `Jump to question ${idx + 1}`}
-                >
-                  {idx + 1}
-                  {isFlagged ? '⚑' : ''}
-                </button>
-              );
-            })}
-          </div>
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className={`ai-qnav-btn ${stateCls} ${isCurrent ? 'current' : ''} ${isFlagged ? 'flagged' : ''}`}
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setShowResults(false);
+                    }}
+                    title={isFlagged ? `Question ${idx + 1} (Flagged)` : `Jump to question ${idx + 1}`}
+                  >
+                    {idx + 1}
+                    {isFlagged ? '⚑' : ''}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Results View */}
@@ -513,7 +539,15 @@ export default function AiLiteracy() {
                 <div className="ai-q-meta-row">
                   <div className="ai-q-badges">
                     <span className="badge badge-tag">{activeQ.pillarName}</span>
-                    <span className={`badge ${activeQ.difficulty === 'Hard' ? 'badge-hard' : 'badge-easy'}`}>
+                    <span
+                      className={`badge ${
+                        activeQ.difficulty === 'Hard'
+                          ? 'badge-hard'
+                          : activeQ.difficulty === 'Core'
+                            ? 'badge-easy'
+                            : 'badge-neutral'
+                      }`}
+                    >
                       {activeQ.difficulty}
                     </span>
                     <span className="badge badge-neutral">{activeQ.type}</span>
@@ -532,7 +566,7 @@ export default function AiLiteracy() {
                   </div>
                 </div>
 
-                <h2 className="ai-q-text">{activeQ.question}</h2>
+                <h2 className="ai-q-text">{renderFormattedText(activeQ.question)}</h2>
 
                 {activeQ.statements?.length > 0 && (
                   <div className="ai-statements">
@@ -580,7 +614,16 @@ export default function AiLiteracy() {
                           ? '✓ Correct!'
                           : `✗ Incorrect — Correct answer: ${LETTERS[activeQ.answer]}`}
                     </div>
-                    <p className="ai-feedback-body">{activeQ.explanation}</p>
+                    <p className="ai-feedback-body">
+                      {activeQ.explanation ? (
+                        activeQ.explanation
+                      ) : (
+                        <>
+                          Correct option: <strong>{LETTERS[activeQ.answer]}.</strong>{' '}
+                          {activeQ.options[activeQ.answer].text}
+                        </>
+                      )}
+                    </p>
 
                     {hasDistractorNotes && (
                       <div className="ai-distractors">
