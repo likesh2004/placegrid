@@ -236,7 +236,7 @@ export default function AiLiteracy() {
         <header className="surface-card ai-header">
           <div className="ai-header-top">
             <div>
-              <span className="section-eyebrow">Capgemini Prep · 4 Syllabus Pillars</span>
+              <span className="section-eyebrow">Assessment Practice · 4 Syllabus Pillars</span>
               <h1 className="ai-title">AI Literacy Mock Studio</h1>
               <p className="ai-subtitle">
                 Practice 40 scenario-based MCQs combining Core Foundations (20) and Hard v2 plausible-distractor questions (20).

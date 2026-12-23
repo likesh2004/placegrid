@@ -1,13 +1,13 @@
 # PLACE/Grid — Placement Prep & AI Literacy Hub
 
-A fast, distraction-free React + Vite preparation platform covering **TCS NQT** aptitude/mock prep and **Capgemini AI Literacy** assessments.
+A fast, distraction-free React + Vite preparation platform for **aptitude exams, mock assessments, and AI Literacy**.
 
 ## Features
 
 - **Aptitude Guide** — 27 topics across Numerical, Reasoning, Verbal, and Advanced sections with search, category tabs, step-by-step practice reveals, mastered-topic tracking (`localStorage`), and a downloadable printable **Formula Sheet**.
 - **Timed Mock Exam** — 55-question, 3-section sequential simulation (Numerical, Reasoning, Verbal) with countdown timers, a safe expression-parser calculator, question palette, attempt history, and post-exam **Answer Review**.
 - **Previous Year Questions (PYQ Bank)** — 35 curated questions with search, difficulty/category filters, persistent bookmarks, accuracy stats, static reference snippets, and printable practice-set export.
-- **AI Literacy Mock Studio** — 40 combined Capgemini AI Literacy MCQs (**Core Mock: 20** + **Hard v2: 20**) across 4 syllabus pillars with Practice/Exam modes, shuffle (questions + options), flagging (`F`), keyboard shortcuts (`1–4` / `A–D`, `←`/`→`), multi-statement prompts, why-each-option-fails breakdowns, pillar score charts, best-score tracking, and printable export.
+- **AI Literacy Mock Studio** — 40 combined AI Literacy MCQs (**Core Mock: 20** + **Hard v2: 20**) across 4 syllabus pillars with Practice/Exam modes, shuffle (questions + options), flagging (`F`), keyboard shortcuts (`1–4` / `A–D`, `←`/`→`), multi-statement prompts, why-each-option-fails breakdowns, pillar score charts, best-score tracking, and printable export.
 - **Unified Design System** — Cohesive dark/light slate-indigo theme, shared components/buttons, and responsive mobile drawers across every page.
 
 ## Tech Stack

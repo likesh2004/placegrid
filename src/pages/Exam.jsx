@@ -203,7 +203,7 @@ export default function Exam() {
     return (
       <div className="exam-landing">
         <div className="exam-landing-card">
-          <h1>TCS NQT Mock Exam</h1>
+          <h1>Mock Exam</h1>
           <p className="exam-sub">
             {totalQ} questions · {totalMin} minutes total. Complete all sections in one sitting.
           </p>

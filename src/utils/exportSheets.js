@@ -64,18 +64,18 @@ export function downloadFormulaSheet(topics) {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>PLACE/Grid — TCS NQT Formula Sheet</title>
+  <title>PLACE/Grid — Formula Sheet</title>
   <style>${SHEET_STYLES}</style>
 </head>
 <body>
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  <h1>PLACE/Grid — TCS NQT Formula Sheet</h1>
+  <h1>PLACE/Grid — Formula Sheet</h1>
   <p class="subtitle">${topics.length} topics across ${categories.join(', ')} • Open in browser and press Ctrl/Cmd + P to save as PDF.</p>
   ${sectionsHtml}
 </body>
 </html>`;
 
-  downloadHtmlFile('placegrid-tcs-nqt-formula-sheet.html', html);
+  downloadHtmlFile('placegrid-formula-sheet.html', html);
 }
 
 export function downloadPyqSheet(questions, label = 'All PYQs') {
@@ -103,19 +103,19 @@ export function downloadPyqSheet(questions, label = 'All PYQs') {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>PLACE/Grid — TCS NQT Practice Set (${escapeHtml(label)})</title>
+  <title>PLACE/Grid — Practice Set (${escapeHtml(label)})</title>
   <style>${SHEET_STYLES}</style>
 </head>
 <body>
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  <h1>PLACE/Grid — TCS NQT PYQ Practice Set</h1>
+  <h1>PLACE/Grid — PYQ Practice Set</h1>
   <p class="subtitle">${escapeHtml(label)} • ${questions.length} questions with solutions • Press Ctrl/Cmd + P to save as PDF.</p>
   ${cardsHtml}
 </body>
 </html>`;
 
   const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
-  downloadHtmlFile(`placegrid-tcs-nqt-pyq-${slug}.html`, html);
+  downloadHtmlFile(`placegrid-pyq-${slug}.html`, html);
 }
 
 export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy') {
@@ -158,7 +158,7 @@ export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy
 </head>
 <body>
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  <h1>PLACE/Grid — Capgemini AI Literacy Practice Set</h1>
+  <h1>PLACE/Grid — AI Literacy Practice Set</h1>
   <p class="subtitle">${escapeHtml(label)} • ${questions.length} MCQs with explanations • Press Ctrl/Cmd + P to save as PDF.</p>
   ${cardsHtml}
 </body>

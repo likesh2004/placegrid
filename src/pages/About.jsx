@@ -16,7 +16,7 @@ const PLATFORM_FEATURES = [
   },
   {
     title: 'AI Literacy Studio',
-    desc: '40 Capgemini AI Literacy MCQs across 4 pillars combining Core scenarios and Hard v2 distractor breakdowns.',
+    desc: '40 AI Literacy MCQs across 4 pillars combining Core scenarios and Hard v2 distractor breakdowns.',
   },
 ];
 
@@ -37,12 +37,6 @@ const EXAM_STRUCTURE = {
     ],
   },
 };
-
-const COMPENSATION = [
-  { name: 'Ninja', lpa: '3.36 LPA', desc: 'Standard entry package for Foundation qualifiers.' },
-  { name: 'Digital', lpa: '7.0 LPA', desc: 'Higher package unlocked by clearing Advanced section cutoffs.' },
-  { name: 'Prime', lpa: '9.0 LPA', desc: 'Top-tier package for standout performers across all rounds.' },
-];
 
 const FAQS = [
   {
@@ -77,7 +71,7 @@ export default function About() {
           <span className="section-eyebrow">About the Platform</span>
           <h1 className="about-title">About PLACE/Grid</h1>
           <p className="about-desc">
-            PLACE/Grid is a free, focused placement preparation hub designed to help students prepare for the TCS NQT and Capgemini AI Literacy assessments with structured guides, PYQs, timed mocks, and printable revision sheets.
+            PLACE/Grid is a free, focused placement preparation hub designed to help students prepare for aptitude assessments and AI Literacy tests with structured guides, PYQs, timed mocks, and printable revision sheets.
           </p>
         </header>
 
@@ -104,7 +98,7 @@ export default function About() {
         </section>
 
         <section className="about-section">
-          <h2 className="about-section-title">Official TCS NQT Structure</h2>
+          <h2 className="about-section-title">Typical Assessment Structure</h2>
 
           <div className="exam-group-label">{EXAM_STRUCTURE.foundation.label}</div>
           <div className="exam-sections">
@@ -124,19 +118,6 @@ export default function About() {
                 <span className="exam-section-name">{part.name}</span>
                 <span className="exam-section-qs">{part.qs}</span>
                 <span className="exam-section-time">{part.time}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="about-section">
-          <h2 className="about-section-title">Typical TCS Role Tiers</h2>
-          <div className="comp-grid">
-            {COMPENSATION.map((tier) => (
-              <div className="surface-card comp-card" key={tier.name}>
-                <div className="comp-card-name">{tier.name}</div>
-                <div className="comp-card-lpa">{tier.lpa}</div>
-                <p className="comp-card-desc">{tier.desc}</p>
               </div>
             ))}
           </div>

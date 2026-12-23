@@ -30,7 +30,7 @@ const FEATURES = [
     num: '02',
     title: 'Mock Exam',
     badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
-    desc: 'Full NQT-style simulation with sequentially locked timed sections, a safe built-in calculator, question palette, attempt history, and instant score review.',
+    desc: 'Full assessment simulation with sequentially locked timed sections, a safe built-in calculator, question palette, attempt history, and instant score review.',
     to: '/exam',
   },
   {
@@ -44,7 +44,7 @@ const FEATURES = [
     num: '04',
     title: 'AI Literacy Mock Studio',
     badge: `${AI_ALL_QUESTIONS.length} MCQs · Core + Hard v2`,
-    desc: 'Capgemini AI Literacy practice across 4 syllabus pillars with Practice and timed Exam modes, flagging, shuffle, distractor breakdowns, and PDF export.',
+    desc: 'AI Literacy practice across 4 syllabus pillars with Practice and timed Exam modes, flagging, shuffle, distractor breakdowns, and PDF export.',
     to: '/ai-literacy',
   },
 ];
@@ -60,7 +60,7 @@ const STUDY_STEPS = [
   },
   {
     title: 'Simulate with the mock exam',
-    desc: 'Take the timed NQT mock under section-locked conditions. Review every missed answer and aim consistently above 60%.',
+    desc: 'Take the timed mock exam under section-locked conditions. Review every missed answer and aim consistently above 60%.',
   },
   {
     title: 'Master AI Literacy scenarios',
@@ -77,7 +77,7 @@ export default function Home() {
       <section className="hero" id="hero-section">
         <div className="container hero-inner">
           <div className="hero-text">
-            <span className="section-eyebrow">TCS NQT &amp; Capgemini Prep Hub</span>
+            <span className="section-eyebrow">Placement &amp; Assessment Prep Hub</span>
             <h1 className="hero-title">
               <span className="highlight">Master the fundamentals,</span> conquer the summit.
             </h1>

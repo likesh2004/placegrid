@@ -13,9 +13,9 @@ export default function Footer() {
             </span>
           </Link>
           <p className="footer-desc">
-            Independent placement preparation hub with TCS NQT aptitude guides,
+            Independent placement preparation hub with aptitude guides,
             previous year questions, timed mock exams, printable formula sheets,
-            and Capgemini AI Literacy practice tests.
+            and AI Literacy practice tests.
           </p>
         </div>
 
