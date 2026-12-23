@@ -41,7 +41,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p className="footer-copyright">
-          © {new Date().getFullYear()} PLACE/Grid. Built by Likesh Kumar Sahu.
+          © {new Date().getFullYear()} PLACE/Grid.
         </p>
       </div>
     </footer>
