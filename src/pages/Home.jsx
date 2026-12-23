@@ -58,7 +58,9 @@ export default function Home() {
     <div className="container home-page">
       <section className="hero">
         <span className="tag">Placement Prep Hub</span>
-        <h1>Master the fundamentals, stay exam-ready.</h1>
+        <h1 className="hero-title">
+          <span className="highlight">Master the fundamentals,</span> conquer the summit.
+        </h1>
         <p className="muted">
           Aptitude guides, Technical &amp; CS Core banks, AI Literacy mocks, and shuffled timed exams in one fast workspace.
         </p>
