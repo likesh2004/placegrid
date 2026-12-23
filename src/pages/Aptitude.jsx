@@ -1,145 +1,80 @@
-import { useState, useMemo, useEffect } from 'react';
-import TOPICS from '../data/aptitudeTopics';
-import { APTITUDE_MOCK_QUESTIONS } from '../data/aptitudeMockQuestions';
-import AptitudeMcqBank from '../components/AptitudeMcqBank';
+import { useState, useEffect } from 'react';
+import topics from '../data/aptitudeTopics.json';
+import aptitudeMcqs from '../data/aptitudeMcqs.json';
+import QuizBank from '../components/QuizBank';
 import { readSet, writeSet } from '../utils/storage';
 import { downloadFormulaSheet } from '../utils/exportSheets';
 import './Aptitude.css';
 
 const CATS = ['All', 'Numerical', 'Reasoning', 'Verbal', 'Advanced'];
-const MASTERED_KEY = 'placegrid_apt_mastered';
-const SOLVED_KEY = 'placegrid_apt_solved';
+const MCQ_GROUPS = [
+  { id: 'all', label: 'All Topics' },
+  { id: 'Numerical Ability', label: 'Numerical' },
+  { id: 'Reasoning Ability', label: 'Reasoning' },
+  { id: 'Verbal Ability', label: 'Verbal' },
+];
+const MCQ_TIERS = [
+  { id: 'all', label: 'All Sets' },
+  { id: 'Hard', label: 'Hard Bank' },
+  { id: 'Core', label: 'Core Set' },
+];
 
 export default function Aptitude() {
-  const [activeView, setActiveView] = useState('guides'); // 'guides' | 'mcqs'
-  const [catFilter, setCatFilter] = useState('All');
+  const [view, setView] = useState('guides');
+  const [cat, setCat] = useState('All');
   const [search, setSearch] = useState('');
-  const [selectedId, setSelectedId] = useState(TOPICS[0]?.id ?? null);
-  const [mastered, setMastered] = useState(() => readSet(MASTERED_KEY));
-  const [pracIdx, setPracIdx] = useState(0);
+  const [selectedId, setSelectedId] = useState(topics[0]?.id);
+  const [mastered, setMastered] = useState(() => readSet('placegrid_apt_mastered'));
+  const [solved, setSolved] = useState(() => readSet('placegrid_apt_solved'));
+  const [probIdx, setProbIdx] = useState(0);
   const [stepsShown, setStepsShown] = useState(0);
-  const [solvedProbs, setSolvedProbs] = useState(() => readSet(SOLVED_KEY));
-  const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    writeSet(MASTERED_KEY, mastered);
-  }, [mastered]);
+  useEffect(() => writeSet('placegrid_apt_mastered', mastered), [mastered]);
+  useEffect(() => writeSet('placegrid_apt_solved', solved), [solved]);
 
-  useEffect(() => {
-    writeSet(SOLVED_KEY, solvedProbs);
-  }, [solvedProbs]);
+  const filtered = topics.filter(
+    (t) =>
+      (cat === 'All' || t.category === cat) &&
+      (!search.trim() || `${t.title} ${t.desc}`.toLowerCase().includes(search.toLowerCase()))
+  );
 
-  const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return TOPICS.filter((t) => {
-      if (catFilter !== 'All' && t.category !== catFilter) return false;
-      if (query && !`${t.title} ${t.desc} ${t.category}`.toLowerCase().includes(query)) return false;
-      return true;
-    });
-  }, [catFilter, search]);
+  const topic = topics.find((t) => t.id === selectedId);
+  const prob = topic?.problems?.[probIdx];
+  const probKey = `${selectedId}-${probIdx}`;
 
-  const topicIdx = TOPICS.findIndex((t) => t.id === selectedId);
-  const topic = topicIdx >= 0 ? TOPICS[topicIdx] : null;
+  function toggleMastered() {
+    const next = new Set(mastered);
+    next.has(selectedId) ? next.delete(selectedId) : next.add(selectedId);
+    setMastered(next);
+  }
 
-  const selectTopic = (id) => {
-    setSelectedId(id);
-    setPracIdx(0);
-    setStepsShown(0);
-    setMobileOpen(false);
-  };
-
-  const toggleMastered = () => {
-    if (!selectedId) return;
-    setMastered((prev) => {
-      const next = new Set(prev);
-      if (next.has(selectedId)) next.delete(selectedId);
-      else next.add(selectedId);
-      return next;
-    });
-  };
-
-  const currentProb = topic?.problems?.[pracIdx];
-  const totalSteps = currentProb?.s?.length || 0;
-  const probKey = `${selectedId}-${pracIdx}`;
-
-  const revealStep = () => {
-    if (stepsShown < totalSteps) {
-      const next = stepsShown + 1;
-      setStepsShown(next);
-      if (next === totalSteps) {
-        setSolvedProbs((prev) => new Set([...prev, probKey]));
-      }
-    }
-  };
-
-  const goProb = (i) => {
-    setPracIdx(i);
-    setStepsShown(0);
-  };
-
-  const grouped = useMemo(() => {
-    const g = {};
-    filtered.forEach((t) => {
-      (g[t.category] = g[t.category] || []).push(t);
-    });
-    return g;
-  }, [filtered]);
+  function nextStep() {
+    if (!prob || stepsShown >= prob.s.length) return;
+    const n = stepsShown + 1;
+    setStepsShown(n);
+    if (n === prob.s.length) setSolved(new Set([...solved, probKey]));
+  }
 
   return (
-    <div className={`aptitude-page ${activeView === 'mcqs' ? 'mcq-mode' : ''}`}>
-      <div className="apt-header">
-        <div className="apt-header-row">
+    <div className="apt-page">
+      <div className="apt-topbar">
+        <div className="container apt-topbar-inner">
           <div>
             <h1>Aptitude Guide</h1>
-            <div className="apt-header-sub">
-              {TOPICS.length} topics · {APTITUDE_MOCK_QUESTIONS.length} practice MCQs (Core + Hard Bank)
-            </div>
+            <p className="muted">{topics.length} topics · {aptitudeMcqs.length} practice MCQs</p>
           </div>
-          <div className="apt-progress">
-            <div className="apt-view-switch" role="tablist" aria-label="Aptitude module view">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeView === 'guides'}
-                className={`pill-tab ${activeView === 'guides' ? 'active' : ''}`}
-                onClick={() => setActiveView('guides')}
-              >
-                Topic Guides ({TOPICS.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeView === 'mcqs'}
-                className={`pill-tab ${activeView === 'mcqs' ? 'active' : ''}`}
-                onClick={() => setActiveView('mcqs')}
-              >
-                Practice MCQs ({APTITUDE_MOCK_QUESTIONS.length})
-              </button>
-            </div>
-            {activeView === 'guides' && (
+          <div className="apt-topbar-actions">
+            <button className={`pill ${view === 'guides' ? 'active' : ''}`} onClick={() => setView('guides')}>
+              Topic Guides ({topics.length})
+            </button>
+            <button className={`pill ${view === 'mcqs' ? 'active' : ''}`} onClick={() => setView('mcqs')}>
+              Practice MCQs ({aptitudeMcqs.length})
+            </button>
+            {view === 'guides' && (
               <>
-                <button
-                  type="button"
-                  className="apt-mobile-toggle"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                >
-                  {mobileOpen ? 'Close Topics' : 'Browse Topics'}
-                </button>
-                <span className="apt-progress-text">
-                  {mastered.size} / {TOPICS.length} mastered
-                </span>
-                <div className="apt-progress-bar" aria-hidden="true">
-                  <div
-                    className="apt-progress-fill"
-                    style={{ width: `${(mastered.size / TOPICS.length) * 100}%` }}
-                  />
-                </div>
-                <button
-                  type="button"
-                  className="formula-dl-btn"
-                  onClick={() => downloadFormulaSheet(TOPICS)}
-                >
-                  Download Formula Sheet
+                <span className="muted">{mastered.size}/{topics.length} mastered</span>
+                <button className="btn btn-outline btn-sm" onClick={() => downloadFormulaSheet(topics)}>
+                  Formula PDF
                 </button>
               </>
             )}
@@ -147,195 +82,118 @@ export default function Aptitude() {
         </div>
       </div>
 
-      {activeView === 'mcqs' ? (
-        <AptitudeMcqBank />
+      {view === 'mcqs' ? (
+        <QuizBank
+          title="Aptitude Practice MCQs"
+          subtitle="155 explained MCQs (55 Core + 100 Hard multi-step problems)."
+          data={aptitudeMcqs}
+          storageKey="placegrid_apt_mcq_best_scores"
+          groupKey="category"
+          groupLabelKey="category"
+          groups={MCQ_GROUPS}
+          tiers={MCQ_TIERS}
+          tierKey="tier"
+          defaultMinutes={120}
+        />
       ) : (
-        <div className="apt-body">
-        <aside className={`apt-sidebar ${mobileOpen ? 'open' : ''}`} aria-label="Aptitude topics">
-          <div className="apt-search-wrap">
-            <input
-              type="search"
-              className="apt-search"
-              placeholder="Search topics..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-          <div className="apt-cat-tabs">
-            {CATS.map((c) => (
-              <button
-                type="button"
-                key={c}
-                className={`apt-cat-tab ${catFilter === c ? 'active' : ''}`}
-                onClick={() => setCatFilter(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          <div className="apt-topic-list">
-            {Object.entries(grouped).map(([cat, topics]) => (
-              <div key={cat}>
-                {catFilter === 'All' && <div className="apt-cat-label">{cat} Topics</div>}
-                {topics.map((t) => (
-                  <button
-                    type="button"
-                    key={t.id}
-                    className={`apt-topic-item ${selectedId === t.id ? 'active' : ''}`}
-                    onClick={() => selectTopic(t.id)}
-                  >
-                    <div className={`apt-topic-dot ${mastered.has(t.id) ? 'mastered' : ''}`} />
-                    <div className="apt-topic-info">
-                      <div className="apt-topic-name">
-                        <span>{t.title}</span>
-                        {mastered.has(t.id) && <span className="mastered-check">✓</span>}
-                      </div>
-                      <div className="apt-topic-desc">{t.desc}</div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ))}
-            {filtered.length === 0 && (
-              <div className="apt-no-match">No topics match &ldquo;{search}&rdquo;.</div>
-            )}
-          </div>
-        </aside>
-
-        {!topic ? (
-          <div className="apt-empty">
-            <h2>Select a topic to begin studying</h2>
-            <p>Choose any topic from the sidebar to view formulas, methods, and practice problems.</p>
-          </div>
-        ) : (
-          <div className="apt-content">
-            <span className="apt-cat-badge">{topic.category}</span>
-            <div className="apt-detail-header">
-              <div>
-                <h2 className="apt-detail-title">{topic.title}</h2>
-                <p className="apt-detail-desc">{topic.desc}</p>
-              </div>
-              <button
-                type="button"
-                className={`mark-btn ${mastered.has(topic.id) ? 'mastered' : ''}`}
-                onClick={toggleMastered}
-              >
-                {mastered.has(topic.id) ? '✓ Mastered' : 'Mark Mastered'}
-              </button>
-            </div>
-
-            <div className="apt-card">
-              <div className="apt-card-label">
-                Key Formulas
-                <span className="apt-card-sublabel">Revise before practicing</span>
-              </div>
-              {topic.formulas.map((f, i) => (
-                <div key={i} className="apt-step">
-                  <span className="apt-step-num">{i + 1}</span>
-                  <span>{f}</span>
-                </div>
+        <div className="container apt-layout">
+          <aside className="card apt-sidebar">
+            <input type="search" placeholder="Search topics..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <div className="apt-cats">
+              {CATS.map((c) => (
+                <button key={c} className={`pill ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>
+                  {c}
+                </button>
               ))}
             </div>
-
-            <div className="apt-card">
-              <div className="apt-card-label">Method — Step by Step</div>
-              {topic.steps.map((s, i) => (
-                <div key={i} className="apt-step">
-                  <span className="apt-step-num">{i + 1}</span>
-                  <span>{s}</span>
-                </div>
+            <div className="apt-list">
+              {filtered.map((t) => (
+                <button
+                  key={t.id}
+                  className={`apt-item ${t.id === selectedId ? 'active' : ''}`}
+                  onClick={() => { setSelectedId(t.id); setProbIdx(0); setStepsShown(0); }}
+                >
+                  <span>{t.title}</span>
+                  {mastered.has(t.id) && <span className="apt-check">✓</span>}
+                </button>
               ))}
+              {!filtered.length && <p className="muted">No matching topics.</p>}
             </div>
+          </aside>
 
-            {topic.worked && (
-              <div className="apt-card">
-                <div className="apt-card-label">Worked Example</div>
-                <div className="worked-q">{topic.worked.question}</div>
-                {topic.worked.solution.map((s, i) => (
-                  <div key={i} className="apt-step">
-                    <span className="apt-step-num">{i + 1}</span>
-                    <span>{s}</span>
+          {topic && (
+            <div className="apt-main">
+              <div className="card apt-block">
+                <div className="apt-detail-top">
+                  <div>
+                    <span className="tag">{topic.category}</span>
+                    <h2>{topic.title}</h2>
+                    <p className="muted">{topic.desc}</p>
                   </div>
-                ))}
+                  <button
+                    className={`btn btn-sm ${mastered.has(topic.id) ? 'btn-primary' : 'btn-outline'}`}
+                    onClick={toggleMastered}
+                  >
+                    {mastered.has(topic.id) ? 'Mastered ✓' : 'Mark Mastered'}
+                  </button>
+                </div>
               </div>
-            )}
 
-            {topic.problems?.length > 0 && (
-              <div className="apt-card">
-                <div className="practice-header">
-                  <div className="apt-card-label" style={{ margin: 0 }}>Practice Problems</div>
-                  <div className="practice-dots">
-                    {topic.problems.map((_, i) => (
-                      <button
-                        type="button"
-                        key={i}
-                        className={`practice-dot ${pracIdx === i ? 'active' : ''} ${
-                          solvedProbs.has(`${selectedId}-${i}`) ? 'solved' : ''
-                        }`}
-                        onClick={() => goProb(i)}
-                      >
-                        {i + 1}
+              <div className="card apt-block">
+                <h3>Key Formulas</h3>
+                <ul className="apt-steps">
+                  {topic.formulas.map((f, i) => <li key={i}>{f}</li>)}
+                </ul>
+              </div>
+
+              <div className="card apt-block">
+                <h3>Method</h3>
+                <ol className="apt-steps">
+                  {topic.steps.map((s, i) => <li key={i}>{s}</li>)}
+                </ol>
+              </div>
+
+              {topic.worked && (
+                <div className="card apt-block">
+                  <h3>Worked Example</h3>
+                  <p><strong>{topic.worked.question}</strong></p>
+                  <ol className="apt-steps">
+                    {topic.worked.solution.map((s, i) => <li key={i}>{s}</li>)}
+                  </ol>
+                </div>
+              )}
+
+              {prob && (
+                <div className="card apt-block">
+                  <div className="apt-detail-top">
+                    <h3>Practice ({probIdx + 1}/{topic.problems.length})</h3>
+                    <span className="tag">{prob.d}</span>
+                  </div>
+                  <p><strong>{prob.q}</strong></p>
+                  {stepsShown > 0 && (
+                    <ol className="apt-steps">
+                      {prob.s.slice(0, stepsShown).map((s, i) => <li key={i}>{s}</li>)}
+                    </ol>
+                  )}
+                  <div className="apt-topbar-actions">
+                    {stepsShown < prob.s.length ? (
+                      <button className="btn btn-primary btn-sm" onClick={nextStep}>
+                        {stepsShown === 0 ? 'Show Step' : `Next Step (${stepsShown}/${prob.s.length})`}
                       </button>
-                    ))}
+                    ) : (
+                      <span className="apt-check">Solved ✓</span>
+                    )}
+                    <button className="btn btn-outline btn-sm" disabled={probIdx === 0} onClick={() => { setProbIdx(probIdx - 1); setStepsShown(0); }}>
+                      Prev
+                    </button>
+                    <button className="btn btn-outline btn-sm" disabled={probIdx >= topic.problems.length - 1} onClick={() => { setProbIdx(probIdx + 1); setStepsShown(0); }}>
+                      Next
+                    </button>
                   </div>
                 </div>
-
-                <div className="practice-meta">
-                  Problem {pracIdx + 1} of {topic.problems.length}
-                  <span className={`practice-diff ${currentProb.d}`}>{currentProb.d}</span>
-                </div>
-                <div className="practice-question">{currentProb.q}</div>
-
-                {currentProb.s.slice(0, stepsShown).map((s, i) => (
-                  <div key={i} className="apt-step">
-                    <span className="apt-step-num">{i + 1}</span>
-                    <span>{s}</span>
-                  </div>
-                ))}
-
-                {stepsShown < totalSteps ? (
-                  <button type="button" className="show-step-btn" onClick={revealStep}>
-                    {stepsShown === 0 ? 'Show Answer Step by Step' : `Next Step · ${stepsShown} / ${totalSteps}`}
-                  </button>
-                ) : (
-                  <div className="all-steps-done">✓ All steps revealed</div>
-                )}
-
-                <div className="practice-nav">
-                  <button type="button" disabled={pracIdx === 0} onClick={() => goProb(pracIdx - 1)}>
-                    Previous Problem
-                  </button>
-                  <button
-                    type="button"
-                    disabled={pracIdx >= topic.problems.length - 1}
-                    onClick={() => goProb(pracIdx + 1)}
-                  >
-                    Next Problem
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="apt-topic-nav">
-              <button
-                type="button"
-                className="btn btn-outline"
-                disabled={topicIdx <= 0}
-                onClick={() => selectTopic(TOPICS[topicIdx - 1].id)}
-              >
-                ← {topicIdx > 0 ? TOPICS[topicIdx - 1].title : 'Previous'}
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline"
-                disabled={topicIdx >= TOPICS.length - 1}
-                onClick={() => selectTopic(TOPICS[topicIdx + 1].id)}
-              >
-                {topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1].title : 'Next'} →
-              </button>
+              )}
             </div>
-          </div>
-        )}
+          )}
         </div>
       )}
     </div>

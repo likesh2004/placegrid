@@ -3,47 +3,23 @@ import './Footer.css';
 
 export default function Footer() {
   return (
-    <footer className="footer" id="site-footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <Link to="/" className="brand-logo">
-            <span className="brand-mark">P</span>
-            <span className="brand-text">
-              PLACE<span className="brand-slash">/Grid</span>
-            </span>
-          </Link>
-          <p className="footer-desc">
-            Independent placement preparation hub with aptitude guides,
-            timed mock exams, printable formula sheets, technical assessments,
-            and AI Literacy practice tests.
-          </p>
+    <footer className="footer">
+      <div className="container footer-inner">
+        <div>
+          <strong>PLACE/Grid</strong>
+          <p className="muted">Free placement prep hub with aptitude, technical, CS core, AI literacy, and mock exams.</p>
         </div>
-
-        <div className="footer-column">
-          <h4>Modules</h4>
-          <ul className="footer-links">
-            <li><Link to="/aptitude">Aptitude Guide</Link></li>
-            <li><Link to="/technical">Technical Assessment</Link></li>
-            <li><Link to="/cs-core">CS Core Fundamentals</Link></li>
-            <li><Link to="/ai-literacy">AI Literacy</Link></li>
-            <li><Link to="/exam">Mock Exam</Link></li>
-          </ul>
-        </div>
-
-        <div className="footer-column">
-          <h4>Info</h4>
-          <ul className="footer-links">
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/feedback">Feedback</Link></li>
-          </ul>
+        <div className="footer-links">
+          <Link to="/aptitude">Aptitude Guide</Link>
+          <Link to="/technical">Technical Assessment</Link>
+          <Link to="/cs-core">CS Core</Link>
+          <Link to="/ai-literacy">AI Literacy</Link>
+          <Link to="/exam">Mock Exam</Link>
+          <Link to="/about">About</Link>
+          <Link to="/feedback">Feedback</Link>
         </div>
       </div>
-
-      <div className="footer-bottom">
-        <p className="footer-copyright">
-          © {new Date().getFullYear()} PLACE/Grid.
-        </p>
-      </div>
+      <div className="container footer-copy">© {new Date().getFullYear()} PLACE/Grid.</div>
     </footer>
   );
 }
