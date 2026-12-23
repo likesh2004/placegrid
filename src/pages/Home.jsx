@@ -24,8 +24,8 @@ const FEATURES = [
   {
     num: '01',
     title: 'Aptitude Guide',
-    badge: `${TOPICS.length} Topics`,
-    desc: 'Covers Numerical, Reasoning, Verbal, and Advanced sections with key formulas, step-by-step methods, worked examples, and a downloadable formula sheet.',
+    badge: `${TOPICS.length} Topics · 155 MCQs`,
+    desc: 'Covers Numerical, Reasoning, Verbal, and Advanced guides with formulas and worked examples, plus a 155-MCQ Practice Bank (55 Core + 100 Hard) and downloadable PDF sheets.',
     to: '/aptitude',
   },
   {

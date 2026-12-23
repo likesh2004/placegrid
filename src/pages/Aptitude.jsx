@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import TOPICS from '../data/aptitudeTopics';
+import { APTITUDE_MOCK_QUESTIONS } from '../data/aptitudeMockQuestions';
+import AptitudeMcqBank from '../components/AptitudeMcqBank';
 import { readSet, writeSet } from '../utils/storage';
 import { downloadFormulaSheet } from '../utils/exportSheets';
 import './Aptitude.css';
@@ -9,6 +11,7 @@ const MASTERED_KEY = 'placegrid_apt_mastered';
 const SOLVED_KEY = 'placegrid_apt_solved';
 
 export default function Aptitude() {
+  const [activeView, setActiveView] = useState('guides'); // 'guides' | 'mcqs'
   const [catFilter, setCatFilter] = useState('All');
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState(TOPICS[0]?.id ?? null);
@@ -83,44 +86,71 @@ export default function Aptitude() {
   }, [filtered]);
 
   return (
-    <div className="aptitude-page">
+    <div className={`aptitude-page ${activeView === 'mcqs' ? 'mcq-mode' : ''}`}>
       <div className="apt-header">
         <div className="apt-header-row">
           <div>
             <h1>Aptitude Guide</h1>
             <div className="apt-header-sub">
-              {TOPICS.length} topics · Numerical, Reasoning, Verbal, Advanced
+              {TOPICS.length} topics · {APTITUDE_MOCK_QUESTIONS.length} practice MCQs (Core + Hard Bank)
             </div>
           </div>
           <div className="apt-progress">
-            <button
-              type="button"
-              className="apt-mobile-toggle"
-              onClick={() => setMobileOpen((prev) => !prev)}
-            >
-              {mobileOpen ? 'Close Topics' : 'Browse Topics'}
-            </button>
-            <span className="apt-progress-text">
-              {mastered.size} / {TOPICS.length} mastered
-            </span>
-            <div className="apt-progress-bar" aria-hidden="true">
-              <div
-                className="apt-progress-fill"
-                style={{ width: `${(mastered.size / TOPICS.length) * 100}%` }}
-              />
+            <div className="apt-view-switch" role="tablist" aria-label="Aptitude module view">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeView === 'guides'}
+                className={`pill-tab ${activeView === 'guides' ? 'active' : ''}`}
+                onClick={() => setActiveView('guides')}
+              >
+                Topic Guides ({TOPICS.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeView === 'mcqs'}
+                className={`pill-tab ${activeView === 'mcqs' ? 'active' : ''}`}
+                onClick={() => setActiveView('mcqs')}
+              >
+                Practice MCQs ({APTITUDE_MOCK_QUESTIONS.length})
+              </button>
             </div>
-            <button
-              type="button"
-              className="formula-dl-btn"
-              onClick={() => downloadFormulaSheet(TOPICS)}
-            >
-              Download Formula Sheet
-            </button>
+            {activeView === 'guides' && (
+              <>
+                <button
+                  type="button"
+                  className="apt-mobile-toggle"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                >
+                  {mobileOpen ? 'Close Topics' : 'Browse Topics'}
+                </button>
+                <span className="apt-progress-text">
+                  {mastered.size} / {TOPICS.length} mastered
+                </span>
+                <div className="apt-progress-bar" aria-hidden="true">
+                  <div
+                    className="apt-progress-fill"
+                    style={{ width: `${(mastered.size / TOPICS.length) * 100}%` }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  className="formula-dl-btn"
+                  onClick={() => downloadFormulaSheet(TOPICS)}
+                >
+                  Download Formula Sheet
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
 
-      <div className="apt-body">
+      {activeView === 'mcqs' ? (
+        <AptitudeMcqBank />
+      ) : (
+        <div className="apt-body">
         <aside className={`apt-sidebar ${mobileOpen ? 'open' : ''}`} aria-label="Aptitude topics">
           <div className="apt-search-wrap">
             <input
@@ -306,7 +336,8 @@ export default function Aptitude() {
             </div>
           </div>
         )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

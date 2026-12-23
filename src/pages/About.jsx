@@ -4,7 +4,7 @@ import './About.css';
 const PLATFORM_FEATURES = [
   {
     title: 'Aptitude Guide',
-    desc: '27 topic-wise concept sheets covering formulas, step-by-step methods, worked examples, and practice questions.',
+    desc: '27 topic-wise concept sheets (formulas, methods, worked examples) plus 155 explained Practice MCQs (55 Core + 100 exam-tough problems) with timed mode, shuffle, flagging, and PDF export.',
   },
   {
     title: 'Technical Assessment',

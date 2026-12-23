@@ -213,3 +213,48 @@ export function downloadCsCoreSheet(questions, label = 'CS Core Fundamentals') {
   const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
   downloadHtmlFile(`placegrid-cs-core-${slug}.html`, html);
 }
+
+export function downloadAptitudeMcqSheet(questions, label = 'Aptitude MCQs') {
+  const letters = ['A', 'B', 'C', 'D'];
+  const renderRich = (text) =>
+    escapeHtml(text)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  const cardsHtml = questions
+    .map((q, idx) => {
+      const optionsHtml = `<ol type="A">${q.options
+        .map((o) => `<li>${renderRich(o)}</li>`)
+        .join('')}</ol>`;
+      return `
+      <div class="card">
+        <div class="meta">Q${idx + 1} • ${escapeHtml(q.category)}${q.tier ? ` • ${escapeHtml(q.tier)}` : ''}</div>
+        <h3>${renderRich(q.q)}</h3>
+        ${optionsHtml}
+        <div class="answer">
+          <strong>Answer: ${letters[q.answer]}.</strong> ${renderRich(q.options[q.answer])}${
+            q.explanation ? `<br/>${renderRich(q.explanation)}` : ''
+          }
+        </div>
+      </div>`;
+    })
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PLACE/Grid — Aptitude MCQ Bank (${escapeHtml(label)})</title>
+  <style>${SHEET_STYLES}</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>PLACE/Grid — Aptitude Practice MCQs</h1>
+  <p class="subtitle">${escapeHtml(label)} • ${questions.length} MCQs with step-by-step solutions • Press Ctrl/Cmd + P to save as PDF.</p>
+  ${cardsHtml}
+</body>
+</html>`;
+
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
+  downloadHtmlFile(`placegrid-aptitude-mcqs-${slug}.html`, html);
+}

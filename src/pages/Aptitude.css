@@ -9,6 +9,22 @@
   overflow: hidden;
 }
 
+.aptitude-page.mcq-mode {
+  height: auto;
+  min-height: calc(100vh - var(--navbar-height));
+  overflow: visible;
+}
+
+.apt-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apt-mcq-wrap {
+  padding-top: 24px;
+}
+
 .apt-header {
   padding: 18px 28px;
   border-bottom: 1px solid var(--border-subtle);

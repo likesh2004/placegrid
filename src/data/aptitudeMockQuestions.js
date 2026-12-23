@@ -450,6 +450,6 @@ const APTITUDE_CORE_QUESTIONS = [
 ];
 
 export const APTITUDE_MOCK_QUESTIONS = [
-  ...APTITUDE_CORE_QUESTIONS,
-  ...APTITUDE_HARD_BANK,
+  ...APTITUDE_CORE_QUESTIONS.map((q) => ({ ...q, tier: 'Core' })),
+  ...APTITUDE_HARD_BANK.map((q) => ({ ...q, tier: 'Hard' })),
 ];
