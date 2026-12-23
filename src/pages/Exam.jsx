@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import SECTIONS from '../data/examData';
+import { buildMockExam, EXAM_META } from '../data/examData';
 import { evaluateExpression } from '../utils/safeCalc';
 import { readStorage, writeStorage } from '../utils/storage';
 import './Exam.css';
@@ -8,24 +8,27 @@ import './Exam.css';
 const LETTERS = ['A', 'B', 'C', 'D'];
 const HISTORY_KEY = 'placegrid_exam_history';
 
+function renderFormattedText(text) {
+  const parts = String(text).split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code key={idx} className="exam-inline-code">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 function isAnswerCorrect(q, userAns) {
   if (userAns === undefined || userAns === null || userAns === '') return false;
-  if (q.type === 'mcq') return userAns === q.answer;
-  if (q.type === 'input') {
-    const cleanedUser = String(userAns).trim().replace(/%/g, '').replace(/\s+/g, '');
-    const cleanedAns = String(q.answer).trim().replace(/%/g, '').replace(/\s+/g, '');
-    if (cleanedUser === cleanedAns) return true;
-    const uNum = Number(cleanedUser);
-    const aNum = Number(cleanedAns);
-    if (Number.isFinite(uNum) && Number.isFinite(aNum)) {
-      return Math.abs(uNum - aNum) <= 0.02;
-    }
-    return false;
-  }
-  return false;
+  return userAns === q.answer;
 }
 
 export default function Exam() {
+  const [sections, setSections] = useState(() => buildMockExam());
   const [phase, setPhase] = useState('landing'); // landing | active | results
   const [sectionIdx, setSectionIdx] = useState(0);
   const [qIdx, setQIdx] = useState(0);
@@ -44,8 +47,10 @@ export default function Exam() {
 
   const answersRef = useRef(answers);
   answersRef.current = answers;
+  const sectionsRef = useRef(sections);
+  sectionsRef.current = sections;
 
-  const section = SECTIONS[sectionIdx];
+  const section = sections[sectionIdx];
   const question = section?.questions[qIdx];
   const ansKey = section && question ? `${section.id}-${question.id}` : '';
 
@@ -56,18 +61,19 @@ export default function Exam() {
   }, [phase, ansKey]);
 
   const submitSection = useCallback(() => {
+    const activeSections = sectionsRef.current;
     setShowConfirm(false);
     setPaletteOpen(false);
     setTimeUp(false);
 
-    if (sectionIdx < SECTIONS.length - 1) {
+    if (sectionIdx < activeSections.length - 1) {
       const next = sectionIdx + 1;
       setSectionIdx(next);
       setQIdx(0);
-      setTimeLeft(SECTIONS[next].time);
+      setTimeLeft(activeSections[next].time);
     } else {
       const finalAnswers = answersRef.current;
-      const sc = SECTIONS.map((sec) => {
+      const sc = activeSections.map((sec) => {
         let correct = 0;
         sec.questions.forEach((q) => {
           if (isAnswerCorrect(q, finalAnswers[`${sec.id}-${q.id}`])) correct++;
@@ -119,10 +125,12 @@ export default function Exam() {
   }, [phase, timeUp, submitSection]);
 
   const startExam = () => {
+    const freshSections = buildMockExam();
+    setSections(freshSections);
     setPhase('active');
     setSectionIdx(0);
     setQIdx(0);
-    setTimeLeft(SECTIONS[0].time);
+    setTimeLeft(freshSections[0].time);
     setTimeUp(false);
     setAnswers({});
     setReviewed(new Set());
@@ -159,15 +167,12 @@ export default function Exam() {
   };
 
   const answeredCount = section
-    ? section.questions.filter((q) => {
-        const val = answers[`${section.id}-${q.id}`];
-        return val !== undefined && String(val).trim() !== '';
-      }).length
+    ? section.questions.filter((q) => answers[`${section.id}-${q.id}`] !== undefined).length
     : 0;
 
   const getPaletteClass = (q) => {
     const key = `${section.id}-${q.id}`;
-    const hasAnswer = answers[key] !== undefined && String(answers[key]).trim() !== '';
+    const hasAnswer = answers[key] !== undefined;
     if (key === ansKey) return 'palette-btn current';
     if (reviewed.has(key)) return 'palette-btn review';
     if (hasAnswer) return 'palette-btn answered';
@@ -197,27 +202,24 @@ export default function Exam() {
 
   // Landing screen
   if (phase === 'landing') {
-    const totalQ = SECTIONS.reduce((sum, s) => sum + s.questions.length, 0);
-    const totalMin = SECTIONS.reduce((sum, s) => sum + Math.floor(s.time / 60), 0);
-
     return (
       <div className="exam-landing">
         <div className="exam-landing-card">
           <h1>Mock Exam</h1>
           <p className="exam-sub">
-            {totalQ} questions · {totalMin} minutes total. Complete all sections in one sitting.
+            {EXAM_META.totalQuestions} randomly shuffled questions · {EXAM_META.totalMinutes} minutes total. A fresh set is generated every time you open or retake this exam.
           </p>
           <div className="exam-rules">
             <ul>
-              {SECTIONS.map((s) => (
+              {sections.map((s) => (
                 <li key={s.id}>
-                  <strong>{s.name}:</strong> {s.questions.length} questions ({Math.floor(s.time / 60)} mins)
+                  <strong>{s.name}:</strong> {s.questions.length} shuffled MCQs ({Math.floor(s.time / 60)} mins)
                 </li>
               ))}
             </ul>
           </div>
           <p className="exam-note">
-            Note: Sections are locked sequentially. Once submitted (or when time expires), you automatically move forward.
+            Note: Questions and A/B/C/D options are reshuffled across all topics on every attempt. Sections lock sequentially once submitted.
           </p>
           <button type="button" className="exam-start-btn" onClick={startExam}>
             Start Mock Exam →
@@ -260,7 +262,7 @@ export default function Exam() {
           <p className="result-sub">
             {passed
               ? 'Strong score — you cleared the 60% benchmark.'
-              : 'Good effort. Review the missed questions below and try again.'}
+              : 'Good effort. Review the missed questions below and retake for a fresh shuffled set.'}
           </p>
 
           <div className={`result-pct-badge ${passed ? 'pass' : 'retry'}`}>
@@ -287,7 +289,7 @@ export default function Exam() {
 
           <div className="result-actions">
             <button type="button" className="btn btn-primary" onClick={startExam}>
-              Retake Exam
+              Retake (New Shuffle)
             </button>
             <button
               type="button"
@@ -303,27 +305,25 @@ export default function Exam() {
 
           {showReview && (
             <div className="review-panel">
-              {SECTIONS.map((sec) => (
+              {sections.map((sec) => (
                 <div key={sec.id} className="review-section">
                   <h3>{sec.name}</h3>
                   {sec.questions.map((q, idx) => {
                     const userAns = answers[`${sec.id}-${q.id}`];
                     const correct = isAnswerCorrect(q, userAns);
                     const userLabel =
-                      userAns === undefined || String(userAns).trim() === ''
+                      userAns === undefined
                         ? 'Unanswered'
-                        : q.type === 'mcq'
-                        ? `${LETTERS[userAns]}. ${q.options[userAns]}`
-                        : String(userAns);
-                    const correctLabel =
-                      q.type === 'mcq' ? `${LETTERS[q.answer]}. ${q.options[q.answer]}` : String(q.answer);
+                        : `${LETTERS[userAns]}. ${q.options[userAns]}`;
+                    const correctLabel = `${LETTERS[q.answer]}. ${q.options[q.answer]}`;
 
                     return (
                       <div className={`review-item ${correct ? 'ok' : 'bad'}`} key={q.id}>
                         <div className="review-q">
-                          <strong>Q{idx + 1}.</strong> {q.q}
+                          <strong>Q{idx + 1}.</strong> {renderFormattedText(q.q)}
                         </div>
                         <div className="review-meta">
+                          <span>{q.category}</span>
                           <span>Your answer: <strong>{userLabel}</strong></span>
                           {!correct && (
                             <span className="review-correct">Correct: <strong>{correctLabel}</strong></span>
@@ -349,7 +349,7 @@ export default function Exam() {
         <div className="exam-topbar-left">
           <span className="exam-section-name">{section.name}</span>
           <span className="exam-section-step">
-            Section {sectionIdx + 1} / {SECTIONS.length}
+            Section {sectionIdx + 1} / {sections.length}
           </span>
         </div>
         <div className="exam-topbar-right">
@@ -375,43 +375,56 @@ export default function Exam() {
             className="submit-section-btn"
             onClick={() => setShowConfirm(true)}
           >
-            {sectionIdx < SECTIONS.length - 1 ? 'Submit Section' : 'Finish Exam'}
+            {sectionIdx < sections.length - 1 ? 'Submit Section' : 'Finish Exam'}
           </button>
         </div>
       </div>
 
       <div className="exam-body">
         <div className="exam-question-panel">
+          <div className="exam-q-badges">
+            <span className="badge badge-tag">{question.category}</span>
+            {question.difficulty && (
+              <span
+                className={`badge ${
+                  question.difficulty === 'Hard'
+                    ? 'badge-hard'
+                    : question.difficulty === 'Core'
+                      ? 'badge-easy'
+                      : 'badge-neutral'
+                }`}
+              >
+                {question.difficulty}
+              </span>
+            )}
+          </div>
+
           <div className="exam-q-label">
             Question {qIdx + 1} of {section.questions.length}
           </div>
-          <div className="exam-q-text">{question.q}</div>
+          <div className="exam-q-text">{renderFormattedText(question.q)}</div>
 
-          {question.type === 'input' && (
-            <input
-              className="exam-input"
-              type="text"
-              placeholder="Type your answer..."
-              value={answers[ansKey] ?? ''}
-              onChange={(e) => setAnswer(e.target.value)}
-            />
-          )}
-
-          {question.type === 'mcq' && (
-            <div className="exam-options">
-              {question.options.map((opt, i) => (
-                <button
-                  type="button"
-                  key={i}
-                  className={`exam-option ${answers[ansKey] === i ? 'selected' : ''}`}
-                  onClick={() => setAnswer(i)}
-                >
-                  <span className="exam-opt-letter">{LETTERS[i]}</span>
-                  <span>{opt}</span>
-                </button>
+          {question.statements?.length > 0 && (
+            <div className="exam-statements">
+              {question.statements.map((st, idx) => (
+                <p key={idx}>{st}</p>
               ))}
             </div>
           )}
+
+          <div className="exam-options">
+            {question.options.map((opt, i) => (
+              <button
+                type="button"
+                key={i}
+                className={`exam-option ${answers[ansKey] === i ? 'selected' : ''}`}
+                onClick={() => setAnswer(i)}
+              >
+                <span className="exam-opt-letter">{LETTERS[i]}</span>
+                <span>{opt}</span>
+              </button>
+            ))}
+          </div>
 
           <div className="exam-nav">
             <button
@@ -480,7 +493,7 @@ export default function Exam() {
             className="palette-submit"
             onClick={() => setShowConfirm(true)}
           >
-            {sectionIdx < SECTIONS.length - 1 ? 'Submit Section' : 'Finish Exam'}
+            {sectionIdx < sections.length - 1 ? 'Submit Section' : 'Finish Exam'}
           </button>
         </aside>
       </div>

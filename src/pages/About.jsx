@@ -8,7 +8,7 @@ const PLATFORM_FEATURES = [
   },
   {
     title: 'Mock Exam',
-    desc: 'Timed, sequentially locked sections with an on-screen calculator, question palette, and post-exam review.',
+    desc: '60-question timed exam freshly shuffled from Technical Assessment (30) and AI Literacy (30) every attempt, with a calculator, question palette, and answer review.',
   },
   {
     title: 'Technical Assessment',

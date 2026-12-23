@@ -1,66 +1,106 @@
-// Mock Exam Data — simplified sections with representative questions
-const SECTIONS = [
-  { id:'numerical', name:'Numerical Ability', time:25*60, questions:[
-    {id:1,q:'A vendor purchases lemons at the rate of 15 for ₹20 and sells them at the rate of 12 for ₹24. What is his overall profit percentage?',type:'input',answer:'50',explanation:'CP per lemon = 20/15 = ₹4/3. SP per lemon = 24/12 = ₹2. Profit% = ((2 − 4/3) / (4/3)) × 100 = 50%.'},
-    {id:2,q:'The product of two numbers is 6930 and their HCF is 14. If one number is 630, what is the other number?',type:'mcq',options:['126','154','210','308'],answer:1},
-    {id:3,q:'A 300-meter long bullet train passes a stationary signal post in 10 seconds. How long will it take for this same train to completely traverse a 1.2-kilometer long tunnel?',type:'mcq',options:['30 s','40 s','50 s','60 s'],answer:2},
-    {id:4,q:'Determine the last digit of the numeric value of 3¹²³.',type:'mcq',options:['1','3','7','9'],answer:2},
-    {id:5,q:'Alice and Bob can complete a software module in 8 days. Bob and Charlie can do it in 12 days, while Alice and Charlie need 24 days. How many days would it take if all three worked together?',type:'mcq',options:['6','8','10','12'],answer:1},
-    {id:6,q:'A shopkeeper marks goods 30% above cost price and then allows a 15% discount. Find the profit percentage.',type:'mcq',options:['10.5%','12%','15%','17.5%'],answer:0},
-    {id:7,q:'In how many ways can 5 people be seated around a circular table?',type:'mcq',options:['120','60','24','20'],answer:2},
-    {id:8,q:'If a sum of money doubles itself in 5 years at simple interest, what is the rate of interest?',type:'mcq',options:['10%','15%','20%','25%'],answer:2},
-    {id:9,q:'The average of 5 consecutive odd numbers is 27. Find the largest number.',type:'mcq',options:['29','31','33','35'],answer:1},
-    {id:10,q:'A mixture contains milk and water in the ratio 4:1. If 5 liters of water is added, the ratio becomes 4:3. Find the quantity of milk.',type:'mcq',options:['10 L','12 L','15 L','20 L'],answer:0},
-    {id:11,q:'What is the sum of the first 20 terms of the AP: 3, 7, 11, 15,...?',type:'input',answer:'820'},
-    {id:12,q:'The CI on ₹8000 at 10% p.a. for 2 years is:',type:'mcq',options:['₹1600','₹1680','₹1760','₹1800'],answer:1},
-    {id:13,q:'If the price of an item increases by 25%, by what percentage must consumption decrease to keep expenditure the same?',type:'mcq',options:['15%','20%','25%','30%'],answer:1},
-    {id:14,q:'A train 200m long crosses a bridge 300m long in 25 seconds. Speed of the train is:',type:'mcq',options:['60 km/h','72 km/h','80 km/h','90 km/h'],answer:1},
-    {id:15,q:'The ratio of ages of A and B is 3:5. If the sum of their ages is 48, find the age of B.',type:'input',answer:'30'},
-    {id:16,q:'How many prime numbers are there between 1 and 50?',type:'input',answer:'15'},
-    {id:17,q:'A pipe can fill a tank in 6 hours. Another pipe can empty it in 8 hours. If both are open, how long to fill the tank?',type:'mcq',options:['12 hours','18 hours','24 hours','36 hours'],answer:2},
-    {id:18,q:'Find the LCM of 12, 18, and 24.',type:'input',answer:'72'},
-    {id:19,q:'A number when divided by 5 gives remainder 3. What is the remainder when the square of the number is divided by 5?',type:'mcq',options:['1','2','3','4'],answer:3},
-    {id:20,q:'The average weight of a class of 30 students is 40 kg. If a student weighing 80 kg joins, the new average is:',type:'input',answer:'41.29'},
-  ]},
-  { id:'reasoning', name:'Reasoning Ability', time:25*60, questions:[
-    {id:1,q:'If COMPUTER is coded as DPNQVUFS, how is INTERNET coded?',type:'mcq',options:['JOUFSOFU','JOUFSOF','HMSDMDS','INTERNE'],answer:0},
-    {id:2,q:'Find the next number in the series: 2, 6, 12, 20, 30, ?',type:'mcq',options:['40','42','44','48'],answer:1},
-    {id:3,q:'A man walks 5km North, then turns right and walks 3km, then turns right and walks 5km. How far is he from the starting point?',type:'mcq',options:['3 km','5 km','8 km','0 km'],answer:0},
-    {id:4,q:'In a family, A is the mother of B. B is the sister of C. D is the father of C. How is A related to D?',type:'mcq',options:['Mother','Sister','Wife','Daughter'],answer:2},
-    {id:5,q:'If all roses are flowers and some flowers are red, which conclusion is valid?',type:'mcq',options:['All roses are red','Some roses are red','No valid conclusion','All red are flowers'],answer:2},
-    {id:6,q:'What is the angle between the hands of a clock at 3:20?',type:'input',answer:'20'},
-    {id:7,q:'If + means ×, − means ÷, × means −, ÷ means +, what is: 8 + 6 − 3 × 4 ÷ 2?',type:'input',answer:'14'},
-    {id:8,q:'Complete the series: A, C, F, J, O, ?',type:'mcq',options:['S','T','U','V'],answer:2},
-    {id:9,q:'P is taller than Q. R is shorter than Q. S is taller than P. Who is the tallest?',type:'mcq',options:['P','Q','R','S'],answer:3},
-    {id:10,q:'If MOUSE = 13+15+21+19+5 = 73, what is HOUSE?',type:'input',answer:'68'},
-    {id:11,q:'A square paper folded once diagonally and a hole punched. How many holes when unfolded?',type:'mcq',options:['1','2','3','4'],answer:1},
-    {id:12,q:'If Jan 1, 2023 was Sunday, what day was March 1, 2023?',type:'mcq',options:['Monday','Tuesday','Wednesday','Thursday'],answer:2},
-    {id:13,q:'Statement: All dogs are cats. All cats are birds. Conclusion: All dogs are birds.',type:'mcq',options:['True','False','Cannot determine','Partially true'],answer:0},
-    {id:14,q:'How many triangles are in a figure formed by connecting all vertices of a regular pentagon?',type:'input',answer:'10'},
-    {id:15,q:'Mirror image of AMBULANCE when read from front of the vehicle:',type:'mcq',options:['ECNALUBMA','AMBULANCE','It reads correctly','None of these'],answer:1},
-    {id:16,q:'Complete: 1, 1, 2, 3, 5, 8, 13, ?',type:'input',answer:'21'},
-    {id:17,q:'If FRIEND is coded as HTKGPF, then CANDLE is coded as:',type:'mcq',options:['ECPFNG','EAOFNH','ECPFNH','DCPFNG'],answer:0,explanation:'Each letter is shifted forward by +2: C→E, A→C, N→P, D→F, L→N, E→G.'},
-    {id:18,q:'A clock shows 6:15. What is the angle between minute and hour hand?',type:'mcq',options:['82.5°','90°','97.5°','105°'],answer:2,explanation:'Angle = |30 × 6 − 5.5 × 15| = |180 − 82.5| = 97.5°.'},
-    {id:19,q:'Six people sit in a circle facing the center. A is between B and C, with B to A\'s left. D is opposite A. E is to the left of D. Where is F?',type:'mcq',options:['Between B and D','Between C and E','Between A and E','Opposite C'],answer:0,explanation:'Clockwise from A: A, B, F, D, E, C. So F sits between B and D.'},
-    {id:20,q:'Complete: 3, 9, 27, 81, ?',type:'input',answer:'243'},
-  ]},
-  { id:'verbal', name:'Verbal Ability', time:20*60, questions:[
-    {id:1,q:'Choose the correctly spelled word:',type:'mcq',options:['Accomodate','Accommodate','Acommodate','Acomodate'],answer:1},
-    {id:2,q:'Select the synonym of "Ephemeral":',type:'mcq',options:['Permanent','Fleeting','Eternal','Robust'],answer:1},
-    {id:3,q:'"Each of the students have submitted their assignment." The error is in:',type:'mcq',options:['Each of','have submitted','their assignment','No error'],answer:1},
-    {id:4,q:'Fill in: "Had I known about the delay, I ___ earlier."',type:'mcq',options:['would leave','would have left','will leave','had left'],answer:1},
-    {id:5,q:'Arrange: (P) However, results were inconclusive. (Q) A study was conducted. (R) Further research was recommended.',type:'mcq',options:['Q, P, R','P, Q, R','R, Q, P','Q, R, P'],answer:0},
-    {id:6,q:'Choose the antonym of "Benevolent":',type:'mcq',options:['Kind','Generous','Malevolent','Charitable'],answer:2},
-    {id:7,q:'Select the word that best completes: "The committee ___ reached a unanimous decision."',type:'mcq',options:['has','have','are','were'],answer:0,explanation:'When a collective noun acts as a single unit ("unanimous"), it takes a singular verb: "has".'},
-    {id:8,q:'Choose the synonym of "Ubiquitous":',type:'mcq',options:['Rare','Omnipresent','Hidden','Unknown'],answer:1},
-    {id:9,q:'"Neither the teacher nor the students ___ present." Choose the correct verb:',type:'mcq',options:['was','were','is','has been'],answer:1},
-    {id:10,q:'Identify the correct sentence:',type:'mcq',options:['He is more taller than me.','He is taller than I.','He is most tallest.','He is taller then me.'],answer:1},
-    {id:11,q:'Choose the word closest in meaning to "Pragmatic":',type:'mcq',options:['Idealistic','Practical','Theoretical','Abstract'],answer:1},
-    {id:12,q:'"The data ___ been analyzed." Choose correct form:',type:'mcq',options:['has','have','is','are'],answer:1},
-    {id:13,q:'Select the antonym of "Verbose":',type:'mcq',options:['Wordy','Concise','Lengthy','Detailed'],answer:1},
-    {id:14,q:'Choose the correct preposition: "She is good ___ mathematics."',type:'mcq',options:['in','at','on','with'],answer:1},
-    {id:15,q:'"If I were you, I ___ accept the offer." Fill in:',type:'mcq',options:['will','would','shall','can'],answer:1},
-  ]},
-];
+import { TECH_QUESTIONS } from './technicalAssessmentQuestions.js';
+import { AI_ALL_QUESTIONS } from './aiLiteracyQuestions.js';
 
-export default SECTIONS;
+export const EXAM_META = {
+  totalQuestions: 60,
+  totalMinutes: 60,
+  sections: [
+    { id: 'technical', name: 'Technical Assessment', count: 30, time: 30 * 60 },
+    { id: 'ai-literacy', name: 'AI Literacy', count: 30, time: 30 * 60 },
+  ],
+};
+
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function normalizeAndShuffleOptions(rawOptions, correctIdx) {
+  const indexed = rawOptions.map((opt, idx) => ({
+    text: typeof opt === 'string' ? opt : opt.text,
+    isAns: idx === correctIdx,
+  }));
+  const shuffled = shuffleArray(indexed);
+  return {
+    options: shuffled.map((item) => item.text),
+    answer: shuffled.findIndex((item) => item.isAns),
+  };
+}
+
+function pickStratified(items, groupKey, targetCount) {
+  const groups = new Map();
+  items.forEach((item) => {
+    const key = item[groupKey];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  });
+
+  const keys = shuffleArray(Array.from(groups.keys()));
+  const base = Math.floor(targetCount / keys.length);
+  const remainder = targetCount % keys.length;
+
+  const picked = [];
+  keys.forEach((key, idx) => {
+    const take = base + (idx < remainder ? 1 : 0);
+    const pool = shuffleArray(groups.get(key));
+    picked.push(...pool.slice(0, take));
+  });
+
+  return shuffleArray(picked);
+}
+
+/**
+ * Builds a fresh 60-question Mock Exam sampled from Technical Assessment (30)
+ * and AI Literacy (30), with stratified topic coverage and shuffled options.
+ */
+export function buildMockExam() {
+  const techSample = pickStratified(TECH_QUESTIONS, 'section', 30).map((q, idx) => {
+    const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
+    return {
+      id: `tech-${idx + 1}`,
+      sourceId: `T${q.id}`,
+      source: 'Technical',
+      category: q.sectionName,
+      type: 'mcq',
+      q: q.question,
+      options,
+      answer,
+    };
+  });
+
+  const aiSample = pickStratified(AI_ALL_QUESTIONS, 'pillar', 30).map((q, idx) => {
+    const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
+    return {
+      id: `ai-${idx + 1}`,
+      sourceId: q.id,
+      source: 'AI Literacy',
+      category: q.pillarName,
+      difficulty: q.difficulty,
+      statements: q.statements ? [...q.statements] : undefined,
+      type: 'mcq',
+      q: q.question,
+      options,
+      answer,
+      explanation: q.explanation,
+    };
+  });
+
+  return [
+    {
+      id: 'technical',
+      name: 'Technical Assessment',
+      time: 30 * 60,
+      questions: techSample,
+    },
+    {
+      id: 'ai-literacy',
+      name: 'AI Literacy',
+      time: 30 * 60,
+      questions: aiSample,
+    },
+  ];
+}

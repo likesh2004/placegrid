@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import TOPICS from '../data/aptitudeTopics';
-import SECTIONS from '../data/examData';
+import { EXAM_META } from '../data/examData';
 import { TECH_QUESTIONS } from '../data/technicalAssessmentQuestions';
 import { AI_ALL_QUESTIONS } from '../data/aiLiteracyQuestions';
 import './Home.css';
 
 const SHOWCASE_TABS = ['Mock Test', 'AI Literacy', 'Formula Sheet'];
 
-const TOTAL_EXAM_QUESTIONS = SECTIONS.reduce((sum, s) => sum + s.questions.length, 0);
-const TOTAL_EXAM_MINS = SECTIONS.reduce((sum, s) => sum + Math.floor(s.time / 60), 0);
+const TOTAL_EXAM_QUESTIONS = EXAM_META.totalQuestions;
+const TOTAL_EXAM_MINS = EXAM_META.totalMinutes;
 
 const STATS = [
   { number: String(TOPICS.length), label: 'Aptitude Topics' },
@@ -30,7 +30,7 @@ const FEATURES = [
     num: '02',
     title: 'Mock Exam',
     badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
-    desc: 'Full assessment simulation with sequentially locked timed sections, a safe built-in calculator, question palette, attempt history, and instant score review.',
+    desc: 'Fresh 60-MCQ randomized simulation pulling 30 Technical Assessment + 30 AI Literacy questions every time you open it, with shuffled options, locked timed sections, calculator, and answer review.',
     to: '/exam',
   },
   {
