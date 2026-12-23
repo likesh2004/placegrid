@@ -1,12 +1,14 @@
+import { APTITUDE_MOCK_QUESTIONS } from './aptitudeMockQuestions.js';
 import { TECH_QUESTIONS } from './technicalAssessmentQuestions.js';
 import { AI_ALL_QUESTIONS } from './aiLiteracyQuestions.js';
 
 export const EXAM_META = {
-  totalQuestions: 60,
-  totalMinutes: 60,
+  totalQuestions: 90,
+  totalMinutes: 120,
   sections: [
-    { id: 'technical', name: 'Technical Assessment', count: 30, time: 30 * 60 },
-    { id: 'ai-literacy', name: 'AI Literacy', count: 30, time: 30 * 60 },
+    { id: 'aptitude', name: 'Aptitude, Reasoning & Verbal', count: 30, time: 40 * 60 },
+    { id: 'technical', name: 'Technical Assessment', count: 30, time: 40 * 60 },
+    { id: 'ai-literacy', name: 'AI Literacy', count: 30, time: 40 * 60 },
   ],
 };
 
@@ -54,10 +56,26 @@ function pickStratified(items, groupKey, targetCount) {
 }
 
 /**
- * Builds a fresh 60-question Mock Exam sampled from Technical Assessment (30)
- * and AI Literacy (30), with stratified topic coverage and shuffled options.
+ * Builds a fresh 90-question / 120-minute Mock Exam sampled across
+ * Aptitude (30), Technical Assessment (30), and AI Literacy (30),
+ * with stratified topic coverage and shuffled A/B/C/D options.
  */
 export function buildMockExam() {
+  const aptitudeSample = pickStratified(APTITUDE_MOCK_QUESTIONS, 'category', 30).map((q, idx) => {
+    const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
+    return {
+      id: `apt-${idx + 1}`,
+      sourceId: q.id,
+      source: 'Aptitude',
+      category: q.category,
+      type: 'mcq',
+      q: q.q,
+      options,
+      answer,
+      explanation: q.explanation,
+    };
+  });
+
   const techSample = pickStratified(TECH_QUESTIONS, 'section', 30).map((q, idx) => {
     const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
     return {
@@ -91,15 +109,21 @@ export function buildMockExam() {
 
   return [
     {
+      id: 'aptitude',
+      name: 'Aptitude, Reasoning & Verbal',
+      time: 40 * 60,
+      questions: aptitudeSample,
+    },
+    {
       id: 'technical',
       name: 'Technical Assessment',
-      time: 30 * 60,
+      time: 40 * 60,
       questions: techSample,
     },
     {
       id: 'ai-literacy',
       name: 'AI Literacy',
-      time: 30 * 60,
+      time: 40 * 60,
       questions: aiSample,
     },
   ];

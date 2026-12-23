@@ -13,9 +13,9 @@ const TOTAL_EXAM_MINS = EXAM_META.totalMinutes;
 
 const STATS = [
   { number: String(TOPICS.length), label: 'Aptitude Topics' },
-  { number: String(TOTAL_EXAM_QUESTIONS), label: 'Mock Exam Qs' },
   { number: String(TECH_QUESTIONS.length), label: 'Technical MCQs' },
   { number: String(AI_ALL_QUESTIONS.length), label: 'AI Literacy MCQs' },
+  { number: String(TOTAL_EXAM_QUESTIONS), label: 'Mock Exam Qs' },
 ];
 
 const FEATURES = [
@@ -28,24 +28,24 @@ const FEATURES = [
   },
   {
     num: '02',
-    title: 'Mock Exam',
-    badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
-    desc: 'Fresh 60-MCQ randomized simulation pulling 30 Technical Assessment + 30 AI Literacy questions every time you open it, with shuffled options, locked timed sections, calculator, and answer review.',
-    to: '/exam',
-  },
-  {
-    num: '03',
     title: 'Technical Assessment',
     badge: `${TECH_QUESTIONS.length} MCQs · 4 Sections`,
     desc: 'Re-indexed Q1–Q100 practice bank covering Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
     to: '/technical',
   },
   {
-    num: '04',
+    num: '03',
     title: 'AI Literacy Mock Studio',
     badge: `${AI_ALL_QUESTIONS.length} MCQs · Bank + Core + Hard`,
     desc: 'AI Literacy practice across 4 syllabus pillars combining the 100-MCQ Practice Bank, Core Mock (20), and Hard v2 (20) with timed exam mode, flagging, shuffle, distractor breakdowns, and PDF export.',
     to: '/ai-literacy',
+  },
+  {
+    num: '04',
+    title: 'Mock Exam',
+    badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
+    desc: 'Fresh 90-MCQ randomized simulation pulling 30 Aptitude + 30 Technical Assessment + 30 AI Literacy questions every time you open it, with shuffled options, locked timed sections, calculator, and answer review.',
+    to: '/exam',
   },
 ];
 
@@ -59,12 +59,12 @@ const STUDY_STEPS = [
     desc: 'Work through the 100-MCQ Technical Assessment across Programming Logic, DSA, Software Engineering, and Modern Engineering.',
   },
   {
-    title: 'Simulate with the mock exam',
-    desc: 'Take the timed mock exam under section-locked conditions. Review every missed answer and aim consistently above 60%.',
-  },
-  {
     title: 'Master AI Literacy scenarios',
     desc: 'Build fluency with the 100-MCQ Practice Bank and Core Mock (20), then tackle Hard v2 (20) multi-statement traps with why-others-fail notes.',
+  },
+  {
+    title: 'Simulate with the mock exam',
+    desc: 'Finish with the 90-question, 120-minute shuffled mock under section-locked conditions. Review every missed answer and aim above 60%.',
   },
 ];
 

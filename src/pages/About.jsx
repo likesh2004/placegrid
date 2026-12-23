@@ -7,16 +7,16 @@ const PLATFORM_FEATURES = [
     desc: '27 topic-wise concept sheets covering formulas, step-by-step methods, worked examples, and practice questions.',
   },
   {
-    title: 'Mock Exam',
-    desc: '60-question timed exam freshly shuffled from Technical Assessment (30) and AI Literacy (30) every attempt, with a calculator, question palette, and answer review.',
-  },
-  {
     title: 'Technical Assessment',
     desc: '100 balanced MCQs (Q1–Q100) across Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
   },
   {
     title: 'AI Literacy Studio',
     desc: '140 AI Literacy MCQs across 4 pillars combining the Practice Bank (100), Core Mock (20), and Hard v2 (20) distractor breakdowns.',
+  },
+  {
+    title: 'Mock Exam',
+    desc: '90-question, 120-minute timed exam freshly shuffled from Aptitude (30), Technical Assessment (30), and AI Literacy (30) every attempt, with a calculator, question palette, and answer review.',
   },
 ];
 
