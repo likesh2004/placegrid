@@ -16,6 +16,14 @@ export function writeStorage(key, value) {
   }
 }
 
+export function removeStorage(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage privacy-mode errors
+  }
+}
+
 export function readSet(key) {
   const items = readStorage(key, []);
   return new Set(Array.isArray(items) ? items : []);

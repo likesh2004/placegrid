@@ -2,6 +2,36 @@ import { APTITUDE_MOCK_QUESTIONS } from './aptitudeMockQuestions.js';
 import { TECH_QUESTIONS } from './technicalAssessmentQuestions.js';
 import { AI_ALL_QUESTIONS } from './aiLiteracyQuestions.js';
 
+export const EXAM_PRESETS = [
+  {
+    id: 'sprint',
+    label: 'Sprint',
+    subtitle: '30 Qs · 30 mins',
+    countPerSection: 10,
+    minutesPerSection: 10,
+    totalQuestions: 30,
+    totalMinutes: 30,
+  },
+  {
+    id: 'half',
+    label: 'Half Mock',
+    subtitle: '45 Qs · 60 mins',
+    countPerSection: 15,
+    minutesPerSection: 20,
+    totalQuestions: 45,
+    totalMinutes: 60,
+  },
+  {
+    id: 'full',
+    label: 'Full Mock',
+    subtitle: '90 Qs · 120 mins',
+    countPerSection: 30,
+    minutesPerSection: 40,
+    totalQuestions: 90,
+    totalMinutes: 120,
+  },
+];
+
 export const EXAM_META = {
   totalQuestions: 90,
   totalMinutes: 120,
@@ -56,12 +86,16 @@ function pickStratified(items, groupKey, targetCount) {
 }
 
 /**
- * Builds a fresh 90-question / 120-minute Mock Exam sampled across
- * Aptitude (30), Technical Assessment (30), and AI Literacy (30),
+ * Builds a fresh Mock Exam sampled across Aptitude, Technical Assessment,
+ * and AI Literacy according to the selected preset (sprint | half | full),
  * with stratified topic coverage and shuffled A/B/C/D options.
  */
-export function buildMockExam() {
-  const aptitudeSample = pickStratified(APTITUDE_MOCK_QUESTIONS, 'category', 30).map((q, idx) => {
+export function buildMockExam(presetId = 'full') {
+  const preset = EXAM_PRESETS.find((p) => p.id === presetId) ?? EXAM_PRESETS[2];
+  const perSection = preset.countPerSection;
+  const secTime = preset.minutesPerSection * 60;
+
+  const aptitudeSample = pickStratified(APTITUDE_MOCK_QUESTIONS, 'category', perSection).map((q, idx) => {
     const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
     return {
       id: `apt-${idx + 1}`,
@@ -76,7 +110,7 @@ export function buildMockExam() {
     };
   });
 
-  const techSample = pickStratified(TECH_QUESTIONS, 'section', 30).map((q, idx) => {
+  const techSample = pickStratified(TECH_QUESTIONS, 'section', perSection).map((q, idx) => {
     const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
     return {
       id: `tech-${idx + 1}`,
@@ -90,7 +124,7 @@ export function buildMockExam() {
     };
   });
 
-  const aiSample = pickStratified(AI_ALL_QUESTIONS, 'pillar', 30).map((q, idx) => {
+  const aiSample = pickStratified(AI_ALL_QUESTIONS, 'pillar', perSection).map((q, idx) => {
     const { options, answer } = normalizeAndShuffleOptions(q.options, q.answer);
     return {
       id: `ai-${idx + 1}`,
@@ -111,19 +145,19 @@ export function buildMockExam() {
     {
       id: 'aptitude',
       name: 'Aptitude, Reasoning & Verbal',
-      time: 40 * 60,
+      time: secTime,
       questions: aptitudeSample,
     },
     {
       id: 'technical',
       name: 'Technical Assessment',
-      time: 40 * 60,
+      time: secTime,
       questions: techSample,
     },
     {
       id: 'ai-literacy',
       name: 'AI Literacy',
-      time: 40 * 60,
+      time: secTime,
       questions: aiSample,
     },
   ];
