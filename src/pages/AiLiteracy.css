@@ -188,7 +188,7 @@
 .ai-qnav-btn.answered {
   background: var(--btn-primary-bg);
   border-color: var(--btn-primary-bg);
-  color: #fff;
+  color: var(--btn-primary-text);
 }
 
 .ai-qnav-btn.correct {

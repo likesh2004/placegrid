@@ -80,7 +80,7 @@
 .formula-dl-btn:hover {
   background: var(--btn-primary-bg);
   border-color: var(--btn-primary-bg);
-  color: #fff;
+  color: var(--btn-primary-text);
 }
 
 .apt-mobile-toggle {
@@ -430,7 +430,7 @@
 .practice-dot.active {
   background: var(--btn-primary-bg);
   border-color: var(--btn-primary-bg);
-  color: #fff;
+  color: var(--btn-primary-text);
 }
 
 .practice-dot.solved {
@@ -488,7 +488,7 @@
 .show-step-btn:hover {
   background: var(--btn-primary-bg);
   border-color: var(--btn-primary-bg);
-  color: #fff;
+  color: var(--btn-primary-text);
 }
 
 .all-steps-done {

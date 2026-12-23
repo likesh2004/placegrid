@@ -21,7 +21,7 @@ export default function Navbar() {
     writeStorage('placegrid_theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#090e1a' : '#f5f7fb');
+      meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f7fb');
     }
   }, [theme]);
 

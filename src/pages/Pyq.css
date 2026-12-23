@@ -188,7 +188,7 @@
 .pyq-export-btn:hover:not(:disabled) {
   background: var(--btn-primary-bg);
   border-color: var(--btn-primary-bg);
-  color: #fff;
+  color: var(--btn-primary-text);
 }
 
 .pyq-export-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -287,7 +287,7 @@
   transition: all var(--transition-fast);
 }
 
-.pyq-check-btn { background: var(--btn-primary-bg); color: #fff; }
+.pyq-check-btn { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
 .pyq-check-btn:hover { background: var(--btn-primary-hover); }
 .pyq-show-btn {
   background: transparent;
