@@ -167,3 +167,44 @@ export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy
   const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
   downloadHtmlFile(`placegrid-ai-literacy-${slug}.html`, html);
 }
+
+export function downloadTechAssessmentSheet(questions, label = 'Technical Assessment') {
+  const letters = ['A', 'B', 'C', 'D'];
+  const renderCode = (text) =>
+    escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  const cardsHtml = questions
+    .map((q, idx) => {
+      const optionsHtml = `<ol type="A">${q.options
+        .map((o) => `<li>${escapeHtml(o)}</li>`)
+        .join('')}</ol>`;
+      return `
+      <div class="card">
+        <div class="meta">Q${idx + 1} • ${escapeHtml(q.sectionName)}</div>
+        <h3>${renderCode(q.question)}</h3>
+        ${optionsHtml}
+        <div class="answer">
+          <strong>Answer: ${letters[q.answer]}.</strong> ${escapeHtml(q.options[q.answer])}
+        </div>
+      </div>`;
+    })
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PLACE/Grid — Technical Assessment (${escapeHtml(label)})</title>
+  <style>${SHEET_STYLES}</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>PLACE/Grid — Technical Assessment Practice Bank</h1>
+  <p class="subtitle">${escapeHtml(label)} • ${questions.length} MCQs with answer key • Press Ctrl/Cmd + P to save as PDF.</p>
+  ${cardsHtml}
+</body>
+</html>`;
+
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
+  downloadHtmlFile(`placegrid-technical-${slug}.html`, html);
+}

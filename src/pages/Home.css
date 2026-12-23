@@ -273,6 +273,10 @@
   position: relative;
 }
 
+.feature-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .feature-card:hover {
   border-color: var(--accent-blue-border);
   background: var(--bg-card-hover);

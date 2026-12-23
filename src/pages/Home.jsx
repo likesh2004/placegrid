@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import TOPICS from '../data/aptitudeTopics';
 import { PYQ_DATA } from '../data/pyqData';
 import SECTIONS from '../data/examData';
+import { TECH_QUESTIONS } from '../data/technicalAssessmentQuestions';
 import { AI_ALL_QUESTIONS } from '../data/aiLiteracyQuestions';
 import './Home.css';
 
@@ -13,8 +14,8 @@ const TOTAL_EXAM_MINS = SECTIONS.reduce((sum, s) => sum + Math.floor(s.time / 60
 
 const STATS = [
   { number: String(TOPICS.length), label: 'Aptitude Topics' },
-  { number: String(PYQ_DATA.length), label: 'Previous Year Qs' },
   { number: String(TOTAL_EXAM_QUESTIONS), label: 'Mock Exam Qs' },
+  { number: String(TECH_QUESTIONS.length), label: 'Technical MCQs' },
   { number: String(AI_ALL_QUESTIONS.length), label: 'AI Literacy MCQs' },
 ];
 
@@ -42,6 +43,13 @@ const FEATURES = [
   },
   {
     num: '04',
+    title: 'Technical Assessment',
+    badge: `${TECH_QUESTIONS.length} MCQs · 4 Sections`,
+    desc: 'Re-indexed Q1–Q100 practice bank covering Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
+    to: '/technical',
+  },
+  {
+    num: '05',
     title: 'AI Literacy Mock Studio',
     badge: `${AI_ALL_QUESTIONS.length} MCQs · Core + Hard v2`,
     desc: 'AI Literacy practice across 4 syllabus pillars with Practice and timed Exam modes, flagging, shuffle, distractor breakdowns, and PDF export.',
@@ -147,7 +155,7 @@ export default function Home() {
             <span className="section-eyebrow">Modules</span>
             <h2 className="features-title">What&apos;s inside</h2>
             <p className="features-subtitle">
-              Four focused tools designed for consistent, distraction-free placement prep.
+              Five focused modules designed for consistent, distraction-free placement prep.
             </p>
           </div>
           <div className="features-grid">

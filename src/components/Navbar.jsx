@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/aptitude', label: 'Aptitude' },
   { to: '/exam', label: 'Mock Exam' },
   { to: '/pyq', label: 'PYQ' },
+  { to: '/technical', label: 'Technical' },
   { to: '/ai-literacy', label: 'AI Literacy' },
   { to: '/about', label: 'About' },
   { to: '/feedback', label: 'Feedback' },

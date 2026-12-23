@@ -48,6 +48,10 @@
   background: var(--bg-card-hover);
 }
 
+.about-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .about-card-title {
   font-size: 1.02rem;
   margin-bottom: 8px;

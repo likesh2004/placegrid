@@ -15,6 +15,10 @@ const PLATFORM_FEATURES = [
     desc: 'Curated questions with difficulty filters, search, bookmarks, and explanations.',
   },
   {
+    title: 'Technical Assessment',
+    desc: '100 balanced MCQs (Q1–Q100) across Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
+  },
+  {
     title: 'AI Literacy Studio',
     desc: '40 AI Literacy MCQs across 4 pillars combining Core scenarios and Hard v2 distractor breakdowns.',
   },

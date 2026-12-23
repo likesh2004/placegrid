@@ -25,6 +25,7 @@ export default function Footer() {
             <li><Link to="/aptitude">Aptitude Guide</Link></li>
             <li><Link to="/exam">Mock Exam</Link></li>
             <li><Link to="/pyq">PYQ Bank</Link></li>
+            <li><Link to="/technical">Technical Assessment</Link></li>
             <li><Link to="/ai-literacy">AI Literacy</Link></li>
           </ul>
         </div>
