@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import TOPICS from '../data/aptitudeTopics';
-import { PYQ_DATA } from '../data/pyqData';
 import SECTIONS from '../data/examData';
 import { TECH_QUESTIONS } from '../data/technicalAssessmentQuestions';
 import { AI_ALL_QUESTIONS } from '../data/aiLiteracyQuestions';
@@ -36,20 +35,13 @@ const FEATURES = [
   },
   {
     num: '03',
-    title: 'Previous Year Questions',
-    badge: `${PYQ_DATA.length} PYQs`,
-    desc: 'Filterable PYQ bank across Numerical, Verbal, Reasoning, and Programming Logic with worked explanations, bookmarks, and printable practice export.',
-    to: '/pyq',
-  },
-  {
-    num: '04',
     title: 'Technical Assessment',
     badge: `${TECH_QUESTIONS.length} MCQs · 4 Sections`,
     desc: 'Re-indexed Q1–Q100 practice bank covering Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
     to: '/technical',
   },
   {
-    num: '05',
+    num: '04',
     title: 'AI Literacy Mock Studio',
     badge: `${AI_ALL_QUESTIONS.length} MCQs · Bank + Core + Hard`,
     desc: 'AI Literacy practice across 4 syllabus pillars combining the 100-MCQ Practice Bank, Core Mock (20), and Hard v2 (20) with timed exam mode, flagging, shuffle, distractor breakdowns, and PDF export.',
@@ -63,8 +55,8 @@ const STUDY_STEPS = [
     desc: "Don't just memorise formulas. Each topic pairs core equations with a clear step-by-step approach and worked example.",
   },
   {
-    title: 'Drill previous year questions',
-    desc: 'Past questions repeat patterns. Filter by category or difficulty, bookmark tricky ones, and export sets for offline revision.',
+    title: 'Drill technical fundamentals',
+    desc: 'Work through the 100-MCQ Technical Assessment across Programming Logic, DSA, Software Engineering, and Modern Engineering.',
   },
   {
     title: 'Simulate with the mock exam',
@@ -90,8 +82,8 @@ export default function Home() {
               <span className="highlight">Master the fundamentals,</span> conquer the summit.
             </h1>
             <p className="hero-subtitle">
-              Aptitude guides, previous year questions, timed mock exams, printable
-              formula sheets, a 100-MCQ Technical Assessment, and a {AI_ALL_QUESTIONS.length}-MCQ AI Literacy studio — unified in one
+              Aptitude guides, timed mock exams, printable formula sheets,
+              a 100-MCQ Technical Assessment, and a {AI_ALL_QUESTIONS.length}-MCQ AI Literacy studio — unified in one
               fast, distraction-free workspace.
             </p>
             <div className="hero-buttons">
@@ -155,7 +147,7 @@ export default function Home() {
             <span className="section-eyebrow">Modules</span>
             <h2 className="features-title">What&apos;s inside</h2>
             <p className="features-subtitle">
-              Five focused modules designed for consistent, distraction-free placement prep.
+              Four focused modules designed for consistent, distraction-free placement prep.
             </p>
           </div>
           <div className="features-grid">

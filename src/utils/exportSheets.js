@@ -78,46 +78,6 @@ export function downloadFormulaSheet(topics) {
   downloadHtmlFile('placegrid-formula-sheet.html', html);
 }
 
-export function downloadPyqSheet(questions, label = 'All PYQs') {
-  const letters = ['A', 'B', 'C', 'D'];
-  const cardsHtml = questions
-    .map((q, idx) => {
-      const isCoding = q.category === 'Coding Round (Hands-on)';
-      const optionsHtml =
-        !isCoding && q.options
-          ? `<ol type="A">${q.options.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}</ol>
-             <div class="answer"><strong>Answer:</strong> ${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}${
-               q.explanation ? ` — ${escapeHtml(q.explanation)}` : ''
-             }</div>`
-          : `<pre>${escapeHtml(q.solution || '')}</pre>`;
-      return `
-      <div class="card">
-        <div class="meta">Q${idx + 1} • ${escapeHtml(q.category)} • ${escapeHtml(q.difficulty)}</div>
-        <h3>${escapeHtml(q.question)}</h3>
-        ${optionsHtml}
-      </div>`;
-    })
-    .join('');
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>PLACE/Grid — Practice Set (${escapeHtml(label)})</title>
-  <style>${SHEET_STYLES}</style>
-</head>
-<body>
-  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  <h1>PLACE/Grid — PYQ Practice Set</h1>
-  <p class="subtitle">${escapeHtml(label)} • ${questions.length} questions with solutions • Press Ctrl/Cmd + P to save as PDF.</p>
-  ${cardsHtml}
-</body>
-</html>`;
-
-  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
-  downloadHtmlFile(`placegrid-pyq-${slug}.html`, html);
-}
-
 export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy') {
   const letters = ['A', 'B', 'C', 'D'];
   const renderCode = (text) => escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');

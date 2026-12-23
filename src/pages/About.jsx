@@ -11,10 +11,6 @@ const PLATFORM_FEATURES = [
     desc: 'Timed, sequentially locked sections with an on-screen calculator, question palette, and post-exam review.',
   },
   {
-    title: 'Previous Year Questions',
-    desc: 'Curated questions with difficulty filters, search, bookmarks, and explanations.',
-  },
-  {
     title: 'Technical Assessment',
     desc: '100 balanced MCQs (Q1–Q100) across Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
   },
@@ -49,7 +45,7 @@ const FAQS = [
   },
   {
     q: 'Is my progress saved?',
-    a: 'Yes. Mastered aptitude topics, solved practice problems, PYQ bookmarks, AI Literacy best scores, theme preference, and mock exam attempts are saved automatically in your browser localStorage.',
+    a: 'Yes. Mastered aptitude topics, solved practice problems, AI Literacy and Technical best scores, theme preference, and mock exam attempts are saved automatically in your browser localStorage.',
   },
   {
     q: 'What is included in the AI Literacy module?',
@@ -57,7 +53,7 @@ const FAQS = [
   },
   {
     q: 'How do I save formula or practice sheets as PDF?',
-    a: 'Click the export/download button inside Aptitude, PYQ, or AI Literacy, open the downloaded HTML file in your browser, and choose Print → Save as PDF.',
+    a: 'Click the export/download button inside Aptitude, Technical Assessment, or AI Literacy, open the downloaded HTML file in your browser, and choose Print → Save as PDF.',
   },
 ];
 
@@ -75,7 +71,7 @@ export default function About() {
           <span className="section-eyebrow">About the Platform</span>
           <h1 className="about-title">About PLACE/Grid</h1>
           <p className="about-desc">
-            PLACE/Grid is a free, focused placement preparation hub designed to help students prepare for aptitude assessments and AI Literacy tests with structured guides, PYQs, timed mocks, and printable revision sheets.
+            PLACE/Grid is a free, focused placement preparation hub designed to help students prepare for aptitude assessments, technical fundamentals, and AI Literacy tests with structured guides, timed mocks, and printable revision sheets.
           </p>
         </header>
 
@@ -97,7 +93,7 @@ export default function About() {
             Most placement preparation material is scattered across multiple websites, disjointed PDFs, and long video playlists.
           </p>
           <p className="about-why-text">
-            PLACE/Grid brings core aptitude revision, PYQ drilling, AI Literacy scenario practice, and timed exam simulation into one fast, distraction-free web app that remembers your progress right in the browser.
+            PLACE/Grid brings core aptitude revision, technical MCQ drilling, AI Literacy scenario practice, and timed exam simulation into one fast, distraction-free web app that remembers your progress right in the browser.
           </p>
         </section>
 

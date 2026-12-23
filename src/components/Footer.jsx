@@ -14,7 +14,7 @@ export default function Footer() {
           </Link>
           <p className="footer-desc">
             Independent placement preparation hub with aptitude guides,
-            previous year questions, timed mock exams, printable formula sheets,
+            timed mock exams, printable formula sheets, technical assessments,
             and AI Literacy practice tests.
           </p>
         </div>
@@ -24,7 +24,6 @@ export default function Footer() {
           <ul className="footer-links">
             <li><Link to="/aptitude">Aptitude Guide</Link></li>
             <li><Link to="/exam">Mock Exam</Link></li>
-            <li><Link to="/pyq">PYQ Bank</Link></li>
             <li><Link to="/technical">Technical Assessment</Link></li>
             <li><Link to="/ai-literacy">AI Literacy</Link></li>
           </ul>
