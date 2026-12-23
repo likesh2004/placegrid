@@ -6,6 +6,7 @@ import './Navbar.css';
 const NAV_ITEMS = [
   { to: '/aptitude', label: 'Aptitude' },
   { to: '/technical', label: 'Technical' },
+  { to: '/cs-core', label: 'CS Core' },
   { to: '/ai-literacy', label: 'AI Literacy' },
   { to: '/exam', label: 'Mock Exam' },
   { to: '/about', label: 'About' },

@@ -11,12 +11,16 @@ const PLATFORM_FEATURES = [
     desc: '100 balanced MCQs (Q1–Q100) across Programming Logic, DSA, Software Engineering, and Modern Engineering with timed mode, shuffle, flagging, and PDF export.',
   },
   {
+    title: 'CS Core Fundamentals',
+    desc: '100 explained MCQs (Q1–Q100) covering DBMS & SQL, Operating Systems, Computer Networks, and OOP & System Design Basics with timed mode, shuffle, flagging, and PDF export.',
+  },
+  {
     title: 'AI Literacy Studio',
     desc: '140 AI Literacy MCQs across 4 pillars combining the Practice Bank (100), Core Mock (20), and Hard v2 (20) distractor breakdowns.',
   },
   {
     title: 'Mock Exam',
-    desc: '90-question, 120-minute timed exam freshly shuffled from Aptitude (30), Technical Assessment (30), and AI Literacy (30) every attempt, with a calculator, question palette, and answer review.',
+    desc: 'Randomized mock exam (Sprint 30m, Half 60m, or Full 90 Qs / 120m) sampled from Aptitude (155 pool), Technical Assessment (100), and AI Literacy (140), with session resume, shortcuts, calculator, and review filters.',
   },
 ];
 
@@ -53,7 +57,7 @@ const FAQS = [
   },
   {
     q: 'How do I save formula or practice sheets as PDF?',
-    a: 'Click the export/download button inside Aptitude, Technical Assessment, or AI Literacy, open the downloaded HTML file in your browser, and choose Print → Save as PDF.',
+    a: 'Click the export/download button inside Aptitude, Technical Assessment, CS Core Fundamentals, or AI Literacy, open the downloaded HTML file in your browser, and choose Print → Save as PDF.',
   },
 ];
 

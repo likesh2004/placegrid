@@ -24,6 +24,7 @@ export default function Footer() {
           <ul className="footer-links">
             <li><Link to="/aptitude">Aptitude Guide</Link></li>
             <li><Link to="/technical">Technical Assessment</Link></li>
+            <li><Link to="/cs-core">CS Core Fundamentals</Link></li>
             <li><Link to="/ai-literacy">AI Literacy</Link></li>
             <li><Link to="/exam">Mock Exam</Link></li>
           </ul>

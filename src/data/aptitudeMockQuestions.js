@@ -1,5 +1,7 @@
-// 55 verified Aptitude, Reasoning & Verbal MCQs used to sample 30 fresh questions per Mock Exam.
-export const APTITUDE_MOCK_QUESTIONS = [
+import { APTITUDE_HARD_BANK } from './aptitudeHardBank.js';
+
+// 155 verified Aptitude, Reasoning & Verbal MCQs (55 core + 100 hard bank).
+const APTITUDE_CORE_QUESTIONS = [
   // Numerical Ability (20)
   {
     id: 'num-1',
@@ -445,4 +447,9 @@ export const APTITUDE_MOCK_QUESTIONS = [
     answer: 1,
     explanation: 'Second conditional pairs "If I were..." with "would".',
   },
+];
+
+export const APTITUDE_MOCK_QUESTIONS = [
+  ...APTITUDE_CORE_QUESTIONS,
+  ...APTITUDE_HARD_BANK,
 ];

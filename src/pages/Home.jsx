@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import TOPICS from '../data/aptitudeTopics';
 import { EXAM_META } from '../data/examData';
 import { TECH_QUESTIONS } from '../data/technicalAssessmentQuestions';
+import { CS_CORE_QUESTIONS } from '../data/csCoreQuestions';
 import { AI_ALL_QUESTIONS } from '../data/aiLiteracyQuestions';
 import './Home.css';
 
@@ -14,6 +15,7 @@ const TOTAL_EXAM_MINS = EXAM_META.totalMinutes;
 const STATS = [
   { number: String(TOPICS.length), label: 'Aptitude Topics' },
   { number: String(TECH_QUESTIONS.length), label: 'Technical MCQs' },
+  { number: String(CS_CORE_QUESTIONS.length), label: 'CS Core MCQs' },
   { number: String(AI_ALL_QUESTIONS.length), label: 'AI Literacy MCQs' },
   { number: String(TOTAL_EXAM_QUESTIONS), label: 'Mock Exam Qs' },
 ];
@@ -35,16 +37,23 @@ const FEATURES = [
   },
   {
     num: '03',
+    title: 'CS Core Fundamentals',
+    badge: `${CS_CORE_QUESTIONS.length} MCQs · 4 Sections`,
+    desc: 'Interview-ready practice bank covering DBMS & SQL, Operating Systems, Computer Networks, and OOP & System Design Basics with explanations, timed mode, flagging, and PDF export.',
+    to: '/cs-core',
+  },
+  {
+    num: '04',
     title: 'AI Literacy Mock Studio',
     badge: `${AI_ALL_QUESTIONS.length} MCQs · Bank + Core + Hard`,
     desc: 'AI Literacy practice across 4 syllabus pillars combining the 100-MCQ Practice Bank, Core Mock (20), and Hard v2 (20) with timed exam mode, flagging, shuffle, distractor breakdowns, and PDF export.',
     to: '/ai-literacy',
   },
   {
-    num: '04',
+    num: '05',
     title: 'Mock Exam',
     badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
-    desc: 'Fresh 90-MCQ randomized simulation pulling 30 Aptitude + 30 Technical Assessment + 30 AI Literacy questions every time you open it, with shuffled options, locked timed sections, calculator, and answer review.',
+    desc: 'Fresh shuffled simulation drawn from Aptitude (155 pool), Technical Assessment (100), and AI Literacy (140) with Sprint, Half, and Full presets, session resume, shortcuts, calculator, and review filters.',
     to: '/exam',
   },
 ];
@@ -59,12 +68,16 @@ const STUDY_STEPS = [
     desc: 'Work through the 100-MCQ Technical Assessment across Programming Logic, DSA, Software Engineering, and Modern Engineering.',
   },
   {
+    title: 'Lock in CS Core concepts',
+    desc: 'Practice 100 explained MCQs spanning DBMS & SQL, Operating Systems, Computer Networks, and OOP & System Design.',
+  },
+  {
     title: 'Master AI Literacy scenarios',
     desc: 'Build fluency with the 100-MCQ Practice Bank and Core Mock (20), then tackle Hard v2 (20) multi-statement traps with why-others-fail notes.',
   },
   {
     title: 'Simulate with the mock exam',
-    desc: 'Finish with the 90-question, 120-minute shuffled mock under section-locked conditions. Review every missed answer and aim above 60%.',
+    desc: 'Finish with a Sprint (30m), Half (60m), or Full (120m) shuffled mock under section-locked conditions. Review missed answers and aim above 60%.',
   },
 ];
 
@@ -83,7 +96,7 @@ export default function Home() {
             </h1>
             <p className="hero-subtitle">
               Aptitude guides, timed mock exams, printable formula sheets,
-              a 100-MCQ Technical Assessment, and a {AI_ALL_QUESTIONS.length}-MCQ AI Literacy studio — unified in one
+              Technical &amp; CS Core banks (200 MCQs), and a {AI_ALL_QUESTIONS.length}-MCQ AI Literacy studio — unified in one
               fast, distraction-free workspace.
             </p>
             <div className="hero-buttons">
@@ -147,7 +160,7 @@ export default function Home() {
             <span className="section-eyebrow">Modules</span>
             <h2 className="features-title">What&apos;s inside</h2>
             <p className="features-subtitle">
-              Four focused modules designed for consistent, distraction-free placement prep.
+              Five focused modules designed for consistent, distraction-free placement prep.
             </p>
           </div>
           <div className="features-grid">
