@@ -6,22 +6,26 @@ export default function Footer() {
     <footer className="footer" id="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            <span className="footer-logo-nqt">PLACE</span>
-            <span className="footer-logo-slash">/Grid</span>
+          <Link to="/" className="brand-logo">
+            <span className="brand-mark">P</span>
+            <span className="brand-text">
+              PLACE<span className="brand-slash">/Grid</span>
+            </span>
           </Link>
           <p className="footer-desc">
-            Independent TCS NQT preparation platform with aptitude method guides,
-            previous year questions, downloadable formula sheets, and timed mock exams.
+            Independent placement preparation hub with TCS NQT aptitude guides,
+            previous year questions, timed mock exams, printable formula sheets,
+            and Capgemini AI Literacy practice tests.
           </p>
         </div>
 
         <div className="footer-column">
-          <h4>Practice</h4>
+          <h4>Modules</h4>
           <ul className="footer-links">
             <li><Link to="/aptitude">Aptitude Guide</Link></li>
             <li><Link to="/exam">Mock Exam</Link></li>
             <li><Link to="/pyq">PYQ Bank</Link></li>
+            <li><Link to="/ai-literacy">AI Literacy</Link></li>
           </ul>
         </div>
 

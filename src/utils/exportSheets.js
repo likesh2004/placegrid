@@ -117,3 +117,53 @@ export function downloadPyqSheet(questions, label = 'All PYQs') {
   const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
   downloadHtmlFile(`placegrid-tcs-nqt-pyq-${slug}.html`, html);
 }
+
+export function downloadAiLiteracySheet(questions, label = 'Combined AI Literacy') {
+  const letters = ['A', 'B', 'C', 'D'];
+  const cardsHtml = questions
+    .map((q, idx) => {
+      const statementsHtml = q.statements?.length
+        ? `<ul>${q.statements.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+        : '';
+      const optionsHtml = `<ol type="A">${q.options
+        .map((o) => `<li>${escapeHtml(typeof o === 'string' ? o : o.text)}</li>`)
+        .join('')}</ol>`;
+      const notesHtml = q.options.some((o) => typeof o === 'object' && o.note)
+        ? `<ul>${q.options
+            .map((o, i) => `<li><strong>${letters[i]}:</strong> ${escapeHtml(o.note)}</li>`)
+            .join('')}</ul>`
+        : '';
+      const ansText = typeof q.options[q.answer] === 'string' ? q.options[q.answer] : q.options[q.answer].text;
+      return `
+      <div class="card">
+        <div class="meta">Q${idx + 1} • ${escapeHtml(q.difficulty)} • ${escapeHtml(q.pillarName)} • ${escapeHtml(q.type)}</div>
+        <h3>${escapeHtml(q.question)}</h3>
+        ${statementsHtml}
+        ${optionsHtml}
+        <div class="answer">
+          <strong>Answer: ${letters[q.answer]}.</strong> ${escapeHtml(ansText)}<br/>
+          ${escapeHtml(q.explanation)}
+          ${notesHtml}
+        </div>
+      </div>`;
+    })
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PLACE/Grid — AI Literacy Practice Set (${escapeHtml(label)})</title>
+  <style>${SHEET_STYLES}</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <h1>PLACE/Grid — Capgemini AI Literacy Practice Set</h1>
+  <p class="subtitle">${escapeHtml(label)} • ${questions.length} MCQs with explanations • Press Ctrl/Cmd + P to save as PDF.</p>
+  ${cardsHtml}
+</body>
+</html>`;
+
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'all';
+  downloadHtmlFile(`placegrid-ai-literacy-${slug}.html`, html);
+}

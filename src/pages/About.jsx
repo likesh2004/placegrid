@@ -2,10 +2,22 @@ import { useState } from 'react';
 import './About.css';
 
 const PLATFORM_FEATURES = [
-  { title: 'Aptitude Guide', desc: '27 topic-wise concept sheets covering formulas, step-by-step methods, worked examples, and practice questions.' },
-  { title: 'Mock Exam', desc: 'Timed, sequentially locked sections with an on-screen calculator, question palette, and post-exam review.' },
-  { title: 'Previous Year Questions', desc: 'Curated questions with difficulty filters, search, bookmarks, and explanations.' },
-  { title: 'Printable Formula Sheets', desc: 'One-click downloadable HTML sheets formatted for clean browser printing or PDF export.' },
+  {
+    title: 'Aptitude Guide',
+    desc: '27 topic-wise concept sheets covering formulas, step-by-step methods, worked examples, and practice questions.',
+  },
+  {
+    title: 'Mock Exam',
+    desc: 'Timed, sequentially locked sections with an on-screen calculator, question palette, and post-exam review.',
+  },
+  {
+    title: 'Previous Year Questions',
+    desc: 'Curated questions with difficulty filters, search, bookmarks, and explanations.',
+  },
+  {
+    title: 'AI Literacy Studio',
+    desc: '40 Capgemini AI Literacy MCQs across 4 pillars combining Core scenarios and Hard v2 distractor breakdowns.',
+  },
 ];
 
 const EXAM_STRUCTURE = {
@@ -39,15 +51,15 @@ const FAQS = [
   },
   {
     q: 'Is my progress saved?',
-    a: 'Yes. Mastered aptitude topics, solved practice problems, PYQ bookmarks, theme preference, and mock exam attempts are saved automatically in your browser localStorage.',
+    a: 'Yes. Mastered aptitude topics, solved practice problems, PYQ bookmarks, AI Literacy best scores, theme preference, and mock exam attempts are saved automatically in your browser localStorage.',
   },
   {
-    q: 'How does the mock exam compare to the real TCS NQT?',
-    a: 'It mirrors the sequential section-lock workflow, per-section countdown timers, on-screen calculator, and question palette. Note that the official Advanced Coding round is not embedded here — this hub focuses on aptitude, reasoning, verbal, PYQs, and mock testing.',
+    q: 'What is included in the AI Literacy module?',
+    a: 'It combines 20 Core scenario MCQs and 20 Hard v2 multi-statement/distractor MCQs across AI Foundations, Prompting & Tools, RAG & Agents, and Responsible AI — with timed exam mode, flagging, shuffle, and PDF export.',
   },
   {
-    q: 'How do I save the formula sheet as a PDF?',
-    a: 'Click "Download Formula Sheet" in the Aptitude Guide, open the downloaded HTML file in your browser, and click "Print / Save as PDF".',
+    q: 'How do I save formula or practice sheets as PDF?',
+    a: 'Click the export/download button inside Aptitude, PYQ, or AI Literacy, open the downloaded HTML file in your browser, and choose Print → Save as PDF.',
   },
 ];
 
@@ -60,19 +72,20 @@ export default function About() {
 
   return (
     <div className="about-page" id="about-page">
-      <div className="about-inner">
+      <div className="container about-inner">
         <header className="about-header">
+          <span className="section-eyebrow">About the Platform</span>
           <h1 className="about-title">About PLACE/Grid</h1>
           <p className="about-desc">
-            PLACE/Grid (TCS NQT Prep Hub) is a free, focused preparation platform designed to help students master the TCS National Qualifier Test with structured aptitude guides, previous year questions, printable formula sheets, and timed mock exams.
+            PLACE/Grid is a free, focused placement preparation hub designed to help students prepare for the TCS NQT and Capgemini AI Literacy assessments with structured guides, PYQs, timed mocks, and printable revision sheets.
           </p>
         </header>
 
-        <section className="about-overview">
+        <section className="about-section">
           <h2 className="about-section-title">Platform Overview</h2>
           <div className="about-grid">
             {PLATFORM_FEATURES.map((f) => (
-              <div className="about-card" key={f.title}>
+              <div className="surface-card about-card" key={f.title}>
                 <h3 className="about-card-title">{f.title}</h3>
                 <p className="about-card-desc">{f.desc}</p>
               </div>
@@ -80,18 +93,18 @@ export default function About() {
           </div>
         </section>
 
-        <section className="about-why">
+        <section className="about-section">
           <h2 className="about-section-title">Why This Platform?</h2>
           <p className="about-why-text">
-            Most TCS NQT preparation material is scattered across multiple websites, disjointed PDFs, and long video playlists.
+            Most placement preparation material is scattered across multiple websites, disjointed PDFs, and long video playlists.
           </p>
           <p className="about-why-text">
-            PLACE/Grid brings core aptitude revision, PYQ drilling, and timed exam simulation into one fast, distraction-free web app that remembers your progress right in the browser.
+            PLACE/Grid brings core aptitude revision, PYQ drilling, AI Literacy scenario practice, and timed exam simulation into one fast, distraction-free web app that remembers your progress right in the browser.
           </p>
         </section>
 
-        <section className="about-exam">
-          <h2 className="about-section-title">Official Exam Structure</h2>
+        <section className="about-section">
+          <h2 className="about-section-title">Official TCS NQT Structure</h2>
 
           <div className="exam-group-label">{EXAM_STRUCTURE.foundation.label}</div>
           <div className="exam-sections">
@@ -116,11 +129,11 @@ export default function About() {
           </div>
         </section>
 
-        <section className="about-comp">
+        <section className="about-section">
           <h2 className="about-section-title">Typical TCS Role Tiers</h2>
           <div className="comp-grid">
             {COMPENSATION.map((tier) => (
-              <div className="comp-card" key={tier.name}>
+              <div className="surface-card comp-card" key={tier.name}>
                 <div className="comp-card-name">{tier.name}</div>
                 <div className="comp-card-lpa">{tier.lpa}</div>
                 <p className="comp-card-desc">{tier.desc}</p>
@@ -129,7 +142,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="about-faq">
+        <section className="about-section">
           <h2 className="about-section-title">Frequently Asked Questions</h2>
           <div className="faq-list">
             {FAQS.map((faq, i) => (
@@ -151,11 +164,11 @@ export default function About() {
           </div>
         </section>
 
-        <div className="about-builder">
+        <div className="surface-card about-builder">
           <div className="about-builder-label">Built by</div>
           <div className="about-builder-name">LIKESH KUMAR SAHU</div>
           <p className="about-builder-bio">
-            PLACE/Grid was built to give students a clean, fast, and centralized hub for TCS NQT preparation.
+            PLACE/Grid was built to give students a clean, cohesive, and centralized hub for placement preparation.
           </p>
         </div>
       </div>

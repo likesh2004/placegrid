@@ -5,8 +5,9 @@ import './Navbar.css';
 
 const NAV_ITEMS = [
   { to: '/aptitude', label: 'Aptitude' },
-  { to: '/exam', label: 'Exam' },
+  { to: '/exam', label: 'Mock Exam' },
   { to: '/pyq', label: 'PYQ' },
+  { to: '/ai-literacy', label: 'AI Literacy' },
   { to: '/about', label: 'About' },
   { to: '/feedback', label: 'Feedback' },
 ];
@@ -20,7 +21,7 @@ export default function Navbar() {
     writeStorage('placegrid_theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#071616' : '#f4f7f6');
+      meta.setAttribute('content', theme === 'dark' ? '#090e1a' : '#f5f7fb');
     }
   }, [theme]);
 
@@ -38,9 +39,11 @@ export default function Navbar() {
   return (
     <nav className="navbar" id="main-navbar" aria-label="Main navigation">
       <div className="navbar-inner">
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="navbar-name">PLACE</span>
-          <span className="navbar-logo-slash">/Grid</span>
+        <Link to="/" className="brand-logo" onClick={closeMenu}>
+          <span className="brand-mark">P</span>
+          <span className="brand-text">
+            PLACE<span className="brand-slash">/Grid</span>
+          </span>
         </Link>
 
         <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
@@ -66,18 +69,18 @@ export default function Navbar() {
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {theme === 'dark' ? (
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             ) : (
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
 
-          <Link to="/exam" className="navbar-cta" onClick={closeMenu}>
+          <Link to="/exam" className="btn btn-sm btn-primary navbar-cta" onClick={closeMenu}>
             Take Exam
           </Link>
 

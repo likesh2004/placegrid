@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import TOPICS from '../data/aptitudeTopics';
 import { PYQ_DATA } from '../data/pyqData';
 import SECTIONS from '../data/examData';
+import { AI_ALL_QUESTIONS } from '../data/aiLiteracyQuestions';
 import './Home.css';
 
-const SHOWCASE_TABS = ['Mock Test', 'Formula Sheet', 'PYQ Practice'];
+const SHOWCASE_TABS = ['Mock Test', 'AI Literacy', 'Formula Sheet'];
 
 const TOTAL_EXAM_QUESTIONS = SECTIONS.reduce((sum, s) => sum + s.questions.length, 0);
 const TOTAL_EXAM_MINS = SECTIONS.reduce((sum, s) => sum + Math.floor(s.time / 60), 0);
@@ -14,7 +15,7 @@ const STATS = [
   { number: String(TOPICS.length), label: 'Aptitude Topics' },
   { number: String(PYQ_DATA.length), label: 'Previous Year Qs' },
   { number: String(TOTAL_EXAM_QUESTIONS), label: 'Mock Exam Qs' },
-  { number: `${TOTAL_EXAM_MINS}m`, label: 'Timed Simulation' },
+  { number: String(AI_ALL_QUESTIONS.length), label: 'AI Literacy MCQs' },
 ];
 
 const FEATURES = [
@@ -29,7 +30,7 @@ const FEATURES = [
     num: '02',
     title: 'Mock Exam',
     badge: `${TOTAL_EXAM_QUESTIONS} Qs · ${TOTAL_EXAM_MINS} mins`,
-    desc: 'Full NQT-style simulation with sequentially locked timed sections, a built-in calculator, question palette, attempt history, and instant score review.',
+    desc: 'Full NQT-style simulation with sequentially locked timed sections, a safe built-in calculator, question palette, attempt history, and instant score review.',
     to: '/exam',
   },
   {
@@ -39,6 +40,13 @@ const FEATURES = [
     desc: 'Filterable PYQ bank across Numerical, Verbal, Reasoning, and Programming Logic with worked explanations, bookmarks, and printable practice export.',
     to: '/pyq',
   },
+  {
+    num: '04',
+    title: 'AI Literacy Mock Studio',
+    badge: `${AI_ALL_QUESTIONS.length} MCQs · Core + Hard v2`,
+    desc: 'Capgemini AI Literacy practice across 4 syllabus pillars with Practice and timed Exam modes, flagging, shuffle, distractor breakdowns, and PDF export.',
+    to: '/ai-literacy',
+  },
 ];
 
 const STUDY_STEPS = [
@@ -47,16 +55,16 @@ const STUDY_STEPS = [
     desc: "Don't just memorise formulas. Each topic pairs core equations with a clear step-by-step approach and worked example.",
   },
   {
-    title: 'Revise with the formula sheet',
-    desc: 'Download the printable formula sheet directly from the Aptitude Guide and mark topics as mastered as you go.',
-  },
-  {
     title: 'Drill previous year questions',
     desc: 'Past questions repeat patterns. Filter by category or difficulty, bookmark tricky ones, and export sets for offline revision.',
   },
   {
     title: 'Simulate with the mock exam',
-    desc: 'Take the timed mock under real section-locked conditions. Review your answers and aim consistently above 60%.',
+    desc: 'Take the timed NQT mock under section-locked conditions. Review every missed answer and aim consistently above 60%.',
+  },
+  {
+    title: 'Master AI Literacy scenarios',
+    desc: 'Clear Core Foundations (20 MCQs) first, then tackle Hard v2 (20 MCQs) with multi-statement questions and why-others-fail notes.',
   },
 ];
 
@@ -67,22 +75,23 @@ export default function Home() {
     <div className="home-page">
       {/* ---- Hero Section ---- */}
       <section className="hero" id="hero-section">
-        <div className="hero-inner">
+        <div className="container hero-inner">
           <div className="hero-text">
+            <span className="section-eyebrow">TCS NQT &amp; Capgemini Prep Hub</span>
             <h1 className="hero-title">
-              <span className="highlight">Master the fundamentals, conquer the summit.</span>
+              <span className="highlight">Master the fundamentals,</span> conquer the summit.
             </h1>
             <p className="hero-subtitle">
-              Aptitude method guides, previous year questions with explanations,
-              a printable formula sheet, and a timed mock exam — all in one
-              distraction-free TCS NQT prep hub.
+              Aptitude guides, previous year questions, timed mock exams, printable
+              formula sheets, and a full 40-MCQ AI Literacy studio — unified in one
+              fast, distraction-free workspace.
             </p>
             <div className="hero-buttons">
-              <Link to="/exam" className="btn btn-primary">
+              <Link to="/exam" className="btn btn-lg btn-primary">
                 Start Mock Exam →
               </Link>
-              <Link to="/aptitude" className="btn btn-outline">
-                Explore Aptitude Guide
+              <Link to="/ai-literacy" className="btn btn-lg btn-outline">
+                Try AI Literacy (40)
               </Link>
             </div>
           </div>
@@ -112,8 +121,8 @@ export default function Home() {
             </div>
             <div className="showcase-body">
               {activeTab === 0 && <MockTestPanel />}
-              {activeTab === 1 && <FormulaPanel />}
-              {activeTab === 2 && <PyqPreviewPanel />}
+              {activeTab === 1 && <AiPreviewPanel />}
+              {activeTab === 2 && <FormulaPanel />}
             </div>
           </div>
         </div>
@@ -121,9 +130,9 @@ export default function Home() {
 
       {/* ---- Stats Section ---- */}
       <section className="stats-section" aria-label="Platform statistics">
-        <div className="stats-grid">
+        <div className="container stats-grid">
           {STATS.map((stat) => (
-            <div className="stat-card" key={stat.label}>
+            <div className="surface-card stat-card" key={stat.label}>
               <div className="stat-number">{stat.number}</div>
               <div className="stat-label">{stat.label}</div>
             </div>
@@ -133,36 +142,40 @@ export default function Home() {
 
       {/* ---- Features Section ---- */}
       <section className="features-section" id="features-section">
-        <div className="features-header">
-          <h2 className="features-title">What&apos;s inside</h2>
-          <p className="features-subtitle">
-            Three focused tools, one goal: get you through the NQT.
-          </p>
-        </div>
-        <div className="features-grid">
-          {FEATURES.map((f) => (
-            <Link to={f.to} className="feature-card" key={f.num}>
-              <span className="feature-number">{f.num}</span>
-              <div className="feature-content">
-                <div className="feature-card-header">
-                  <span className="feature-card-title">{f.title}</span>
-                  {f.badge && <span className="feature-card-badge">{f.badge}</span>}
+        <div className="container">
+          <div className="features-header">
+            <span className="section-eyebrow">Modules</span>
+            <h2 className="features-title">What&apos;s inside</h2>
+            <p className="features-subtitle">
+              Four focused tools designed for consistent, distraction-free placement prep.
+            </p>
+          </div>
+          <div className="features-grid">
+            {FEATURES.map((f) => (
+              <Link to={f.to} className="surface-card feature-card" key={f.num}>
+                <span className="feature-number">{f.num}</span>
+                <div className="feature-content">
+                  <div className="feature-card-header">
+                    <span className="feature-card-title">{f.title}</span>
+                    {f.badge && <span className="badge badge-tag">{f.badge}</span>}
+                  </div>
+                  <p className="feature-card-desc">{f.desc}</p>
                 </div>
-                <p className="feature-card-desc">{f.desc}</p>
-              </div>
-              <span className="feature-arrow" aria-hidden="true">→</span>
-            </Link>
-          ))}
+                <span className="feature-arrow" aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ---- Study Plan Section ---- */}
       <section className="study-section" id="study-plan">
-        <div className="study-inner">
+        <div className="container">
           <div className="study-header">
-            <h2 className="study-title">Suggested study plan</h2>
+            <span className="section-eyebrow">Study Plan</span>
+            <h2 className="study-title">The countdown blueprint</h2>
             <p className="study-subtitle">
-              The countdown blueprint: structured, repeatable practice.
+              A simple, repeatable loop to turn practice into offer-ready accuracy.
             </p>
             <Link to="/about" className="study-link">
               Read about the exam structure →
@@ -170,7 +183,7 @@ export default function Home() {
           </div>
           <div className="study-steps">
             {STUDY_STEPS.map((step, i) => (
-              <div className="study-step" key={step.title}>
+              <div className="surface-card study-step" key={step.title}>
                 <span className="study-step-number" aria-hidden="true">{i + 1}</span>
                 <h4 className="study-step-title">{step.title}</h4>
                 <p className="study-step-desc">{step.desc}</p>
@@ -190,25 +203,58 @@ function MockTestPanel() {
   const [selected, setSelected] = useState(1);
 
   return (
-    <div className="showcase-mock">
-      <span className="mock-question-label">Sample · Question 3 of 20</span>
-      <p className="mock-question-text">
+    <div className="showcase-panel">
+      <span className="section-eyebrow">Sample · Question 3 of 20</span>
+      <p className="showcase-question">
         If the ratio of the ages of A and B is 4:3 and the sum of their ages is
         28, what is the age of B?
       </p>
-      <div className="mock-options">
+      <div className="showcase-options">
         {options.map((opt, i) => (
           <button
             type="button"
-            className={`mock-option ${i === selected ? 'selected' : ''}`}
+            className={`option-btn ${i === selected ? 'selected' : ''}`}
             key={opt}
             onClick={() => setSelected(i)}
           >
-            <span className="mock-option-radio" />
+            <span className="option-letter">{['A', 'B', 'C', 'D'][i]}</span>
             <span>{opt}</span>
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+function AiPreviewPanel() {
+  const [showExp, setShowExp] = useState(false);
+
+  return (
+    <div className="showcase-panel">
+      <span className="section-eyebrow">AI Literacy · RAG &amp; Agents · Hard</span>
+      <p className="showcase-question">
+        A chatbot handles conceptual queries well yet misses exact error codes like
+        &ldquo;ERR_AUTH_4091&rdquo;. Which upgrade targets this failure?
+      </p>
+      <div className="showcase-tags">
+        <span className="badge badge-tag">Core + Hard v2</span>
+        <span className="badge badge-hard">40 MCQs</span>
+      </div>
+      <button
+        type="button"
+        className="btn btn-sm btn-soft"
+        onClick={() => setShowExp((prev) => !prev)}
+      >
+        {showExp ? 'Hide Answer' : 'Reveal Answer'}
+      </button>
+      {showExp && (
+        <div className="showcase-output">
+          <div className="showcase-output-label">Answer</div>
+          <div className="showcase-output-value">
+            Add BM25 sparse keyword search with dense vectors (Hybrid Search + RRF).
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -228,38 +274,6 @@ function FormulaPanel() {
           <span className="formula-value">{f.value}</span>
         </div>
       ))}
-    </div>
-  );
-}
-
-function PyqPreviewPanel() {
-  const [showExp, setShowExp] = useState(false);
-
-  return (
-    <div className="showcase-mock">
-      <span className="mock-question-label">PYQ · Numerical Ability · Easy</span>
-      <p className="mock-question-text">
-        Determine the last digit of the numeric value of 3¹²³.
-      </p>
-      <div className="showcase-pyq-meta">
-        <span className="badge badge-tag">Cycle: 3, 9, 7, 1</span>
-        <span className="badge badge-easy">123 mod 4 = 3</span>
-      </div>
-      <button
-        type="button"
-        className="showcase-reveal-btn"
-        onClick={() => setShowExp((prev) => !prev)}
-      >
-        {showExp ? 'Hide Answer' : 'Reveal Answer'}
-      </button>
-      {showExp && (
-        <div className="showcase-output">
-          <div className="showcase-output-label">Answer</div>
-          <div className="showcase-output-value">
-            7 — the 3rd digit in the repeating cycle (3, 9, 7, 1).
-          </div>
-        </div>
-      )}
     </div>
   );
 }
