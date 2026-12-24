@@ -1,6 +1,3 @@
-import aptitudeMcqs from './aptitudeMcqs.json';
-import technical from './technical.json';
-import aiLiteracy from './aiLiteracy.json';
 import { shuffle, shuffleQuestions } from '../utils/quiz.js';
 
 export const EXAM_PRESETS = [
@@ -36,7 +33,7 @@ function pickBalanced(list, key, count) {
   return shuffleQuestions(picked);
 }
 
-export function buildMockExam(presetId = 'full') {
+export function buildMockExam(presetId, pools) {
   const preset = EXAM_PRESETS.find((p) => p.id === presetId) || EXAM_PRESETS[2];
   const n = preset.perSection;
   const time = preset.minsPerSection * 60;
@@ -46,30 +43,36 @@ export function buildMockExam(presetId = 'full') {
       id: 'aptitude',
       name: 'Aptitude, Reasoning & Verbal',
       time,
-      questions: pickBalanced(aptitudeMcqs, 'category', n).map((q, i) => ({
+      questions: pickBalanced(pools.aptitude, 'category', n).map((q, i) => ({
         ...q,
+        sourceKey: `placegrid_apt_mcq_best_scores:${q.id}`,
         id: `apt-${i + 1}`,
         tag: q.category,
+        source: 'Aptitude',
       })),
     },
     {
       id: 'technical',
       name: 'Technical Assessment',
       time,
-      questions: pickBalanced(technical, 'section', n).map((q, i) => ({
+      questions: pickBalanced(pools.technical, 'section', n).map((q, i) => ({
         ...q,
+        sourceKey: `placegrid_tech_best_scores:${q.id}`,
         id: `tech-${i + 1}`,
         tag: q.sectionName,
+        source: 'Technical',
       })),
     },
     {
       id: 'ai-literacy',
       name: 'AI Literacy',
       time,
-      questions: pickBalanced(aiLiteracy, 'pillar', n).map((q, i) => ({
+      questions: pickBalanced(pools.aiLiteracy, 'pillar', n).map((q, i) => ({
         ...q,
+        sourceKey: `placegrid_ai_best_scores:${q.id}`,
         id: `ai-${i + 1}`,
         tag: q.pillarName,
+        source: 'AI Literacy',
       })),
     },
   ];

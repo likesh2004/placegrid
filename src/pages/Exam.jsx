@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { buildMockExam, EXAM_META, EXAM_PRESETS } from '../data/examData';
+import { apiFetch } from '../utils/api';
 import { evaluateExpression } from '../utils/safeCalc';
 import { formatTime } from '../utils/quiz';
 import { renderText } from '../utils/renderText';
 import { readStorage, writeStorage } from '../utils/storage';
+import { useBookmarks } from '../context/BookmarksContext';
 import './Exam.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -12,8 +14,12 @@ const HISTORY_KEY = 'placegrid_exam_history';
 const CALC_KEYS = ['C', '(', ')', '/', '7', '8', '9', '*', '4', '5', '6', '-', '1', '2', '3', '+', '0', '.', '⌫', '='];
 
 export default function Exam() {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const [pools, setPools] = useState(null);
+  const [poolErr, setPoolErr] = useState('');
+
   const [presetId, setPresetId] = useState('full');
-  const [sections, setSections] = useState(() => buildMockExam('full'));
+  const [sections, setSections] = useState([]);
   const [phase, setPhase] = useState('landing'); // landing | active | results
   const [secIdx, setSecIdx] = useState(0);
   const [qIdx, setQIdx] = useState(0);
@@ -27,10 +33,33 @@ export default function Exam() {
   const [reviewFilter, setReviewFilter] = useState('all');
   const [history, setHistory] = useState(() => readStorage(HISTORY_KEY, []));
 
+  useEffect(() => {
+    Promise.all([
+      apiFetch('/api/data/aptitude'),
+      apiFetch('/api/data/technical'),
+      apiFetch('/api/data/ai-literacy'),
+    ])
+      .then(([aptitude, technical, aiLiteracy]) => setPools({ aptitude, technical, aiLiteracy }))
+      .catch((e) => setPoolErr(e.message));
+  }, []);
+
   const preset = EXAM_PRESETS.find((p) => p.id === presetId) || EXAM_PRESETS[2];
   const section = sections[secIdx];
   const question = section?.questions[qIdx];
   const key = section && question ? `${section.id}-${question.id}` : '';
+
+  function bookmarkPayload(q) {
+    return {
+      itemKey: q.sourceKey || q.id,
+      source: q.source || 'Mock Exam',
+      category: q.tag,
+      question: q.question,
+      options: q.options,
+      answer: q.answer,
+      explanation: q.explanation,
+      statements: q.statements,
+    };
+  }
 
   function finishSection() {
     if (secIdx < sections.length - 1) {
@@ -78,7 +107,8 @@ export default function Exam() {
   }, [phase, timeLeft]);
 
   function start(id = presetId) {
-    const fresh = buildMockExam(id);
+    if (!pools) return;
+    const fresh = buildMockExam(id, pools);
     setPresetId(id);
     setSections(fresh);
     setSecIdx(0);
@@ -122,6 +152,8 @@ export default function Exam() {
             {preset.totalQuestions} shuffled questions · {preset.totalMinutes} minutes total.
           </p>
 
+          {poolErr && <p style={{ color: 'var(--red)' }}>Failed to load question banks: {poolErr}</p>}
+
           <div className="preset-grid">
             {EXAM_PRESETS.map((p) => (
               <button
@@ -143,8 +175,8 @@ export default function Exam() {
             ))}
           </ul>
 
-          <button className="btn btn-primary" onClick={() => start(presetId)}>
-            Start {preset.label} →
+          <button className="btn btn-primary" disabled={!pools} onClick={() => start(presetId)}>
+            {pools ? `Start ${preset.label} →` : 'Loading question banks...'}
           </button>
 
           {history.length > 0 && (
@@ -219,9 +251,18 @@ export default function Exam() {
                     {items.map((q, i) => {
                       const ans = answers[`${sec.id}-${q.id}`];
                       const ok = ans === q.answer;
+                      const bmKey = q.sourceKey || q.id;
                       return (
                         <div key={q.id} className={`rev-item ${ok ? 'ok' : 'bad'}`}>
-                          <p><strong>Q{i + 1}.</strong> {renderText(q.question)}</p>
+                          <div className="exam-row">
+                            <p><strong>Q{i + 1}.</strong> {renderText(q.question)}</p>
+                            <button
+                              className={`pill ${isBookmarked(bmKey) ? 'active' : ''}`}
+                              onClick={() => toggleBookmark(bookmarkPayload(q))}
+                            >
+                              {isBookmarked(bmKey) ? 'Saved ★' : 'Bookmark ☆'}
+                            </button>
+                          </div>
                           <p className="muted">
                             Yours: {ans === undefined ? 'Unanswered' : `${LETTERS[ans]}. ${q.options[ans]}`}
                             {!ok && ` | Correct: ${LETTERS[q.answer]}. ${q.options[q.answer]}`}
@@ -241,6 +282,7 @@ export default function Exam() {
   }
 
   const answered = section.questions.filter((q) => answers[`${section.id}-${q.id}`] !== undefined).length;
+  const activeBmKey = question.sourceKey || question.id;
 
   return (
     <div className="exam-active">
@@ -265,9 +307,17 @@ export default function Exam() {
 
       <div className="container exam-grid">
         <div className="card exam-qcard">
-          <div className="exam-btns">
-            <span className="tag">{question.tag}</span>
-            <span className="muted">Question {qIdx + 1} / {section.questions.length}</span>
+          <div className="exam-row">
+            <div className="exam-btns">
+              <span className="tag">{question.tag}</span>
+              <span className="muted">Question {qIdx + 1} / {section.questions.length}</span>
+            </div>
+            <button
+              className={`pill ${isBookmarked(activeBmKey) ? 'active' : ''}`}
+              onClick={() => toggleBookmark(bookmarkPayload(question))}
+            >
+              {isBookmarked(activeBmKey) ? 'Saved ★' : 'Bookmark ☆'}
+            </button>
           </div>
 
           <h2 className="exam-qtext">{renderText(question.question)}</h2>

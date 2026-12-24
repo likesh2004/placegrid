@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import topics from '../data/aptitudeTopics.json';
-import aptitudeMcqs from '../data/aptitudeMcqs.json';
 import QuizBank from '../components/QuizBank';
+import { apiFetch } from '../utils/api';
 import { readSet, writeSet } from '../utils/storage';
 import { downloadFormulaSheet } from '../utils/exportSheets';
+import { useBookmarks } from '../context/BookmarksContext';
 import './Aptitude.css';
 
 const CATS = ['All', 'Numerical', 'Reasoning', 'Verbal', 'Advanced'];
@@ -20,17 +20,35 @@ const MCQ_TIERS = [
 ];
 
 export default function Aptitude() {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const [topics, setTopics] = useState(null);
+  const [mcqs, setMcqs] = useState(null);
+  const [err, setErr] = useState('');
+
   const [view, setView] = useState('guides');
   const [cat, setCat] = useState('All');
   const [search, setSearch] = useState('');
-  const [selectedId, setSelectedId] = useState(topics[0]?.id);
+  const [selectedId, setSelectedId] = useState(null);
   const [mastered, setMastered] = useState(() => readSet('placegrid_apt_mastered'));
   const [solved, setSolved] = useState(() => readSet('placegrid_apt_solved'));
   const [probIdx, setProbIdx] = useState(0);
   const [stepsShown, setStepsShown] = useState(0);
 
+  useEffect(() => {
+    Promise.all([apiFetch('/api/data/topics'), apiFetch('/api/data/aptitude')])
+      .then(([t, m]) => {
+        setTopics(t);
+        setMcqs(m);
+        setSelectedId(t[0]?.id ?? null);
+      })
+      .catch((e) => setErr(e.message));
+  }, []);
+
   useEffect(() => writeSet('placegrid_apt_mastered', mastered), [mastered]);
   useEffect(() => writeSet('placegrid_apt_solved', solved), [solved]);
+
+  if (err) return <div className="container" style={{ padding: 24 }}><p className="muted">Failed to load: {err}</p></div>;
+  if (!topics || !mcqs) return <div className="container" style={{ padding: 24 }}><p className="muted">Loading aptitude content...</p></div>;
 
   const filtered = topics.filter(
     (t) =>
@@ -41,6 +59,7 @@ export default function Aptitude() {
   const topic = topics.find((t) => t.id === selectedId);
   const prob = topic?.problems?.[probIdx];
   const probKey = `${selectedId}-${probIdx}`;
+  const topicBmKey = topic ? `apt-topic:${topic.id}` : '';
 
   function toggleMastered() {
     const next = new Set(mastered);
@@ -61,14 +80,14 @@ export default function Aptitude() {
         <div className="container apt-topbar-inner">
           <div>
             <h1>Aptitude Guide</h1>
-            <p className="muted">{topics.length} topics · {aptitudeMcqs.length} practice MCQs</p>
+            <p className="muted">{topics.length} topics · {mcqs.length} practice MCQs</p>
           </div>
           <div className="apt-topbar-actions">
             <button className={`pill ${view === 'guides' ? 'active' : ''}`} onClick={() => setView('guides')}>
               Topic Guides ({topics.length})
             </button>
             <button className={`pill ${view === 'mcqs' ? 'active' : ''}`} onClick={() => setView('mcqs')}>
-              Practice MCQs ({aptitudeMcqs.length})
+              Practice MCQs ({mcqs.length})
             </button>
             {view === 'guides' && (
               <>
@@ -86,7 +105,8 @@ export default function Aptitude() {
         <QuizBank
           title="Aptitude Practice MCQs"
           subtitle="155 explained MCQs (55 Core + 100 Hard multi-step problems)."
-          data={aptitudeMcqs}
+          source="Aptitude"
+          data={mcqs}
           storageKey="placegrid_apt_mcq_best_scores"
           groupKey="category"
           groupLabelKey="category"
@@ -130,12 +150,28 @@ export default function Aptitude() {
                     <h2>{topic.title}</h2>
                     <p className="muted">{topic.desc}</p>
                   </div>
-                  <button
-                    className={`btn btn-sm ${mastered.has(topic.id) ? 'btn-primary' : 'btn-outline'}`}
-                    onClick={toggleMastered}
-                  >
-                    {mastered.has(topic.id) ? 'Mastered ✓' : 'Mark Mastered'}
-                  </button>
+                  <div className="apt-topbar-actions">
+                    <button
+                      className={`pill ${isBookmarked(topicBmKey) ? 'active' : ''}`}
+                      onClick={() =>
+                        toggleBookmark({
+                          itemKey: topicBmKey,
+                          source: 'Aptitude',
+                          category: topic.category,
+                          question: `${topic.title} — ${topic.desc}`,
+                          explanation: topic.formulas.join(' | '),
+                        })
+                      }
+                    >
+                      {isBookmarked(topicBmKey) ? 'Saved ★' : 'Bookmark ☆'}
+                    </button>
+                    <button
+                      className={`btn btn-sm ${mastered.has(topic.id) ? 'btn-primary' : 'btn-outline'}`}
+                      onClick={toggleMastered}
+                    >
+                      {mastered.has(topic.id) ? 'Mastered ✓' : 'Mark Mastered'}
+                    </button>
+                  </div>
                 </div>
               </div>
 

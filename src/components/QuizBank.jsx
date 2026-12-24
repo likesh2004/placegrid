@@ -3,6 +3,7 @@ import { readStorage, writeStorage } from '../utils/storage';
 import { shuffleQuestions, formatTime } from '../utils/quiz';
 import { renderText } from '../utils/renderText';
 import { downloadQuestionSheet } from '../utils/exportSheets';
+import { useBookmarks } from '../context/BookmarksContext';
 import './QuizBank.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -10,6 +11,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 export default function QuizBank({
   title,
   subtitle,
+  source,
   data,
   storageKey,
   groupKey,
@@ -19,6 +21,7 @@ export default function QuizBank({
   tierKey = 'tier',
   defaultMinutes = 60,
 }) {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const [group, setGroup] = useState('all');
   const [tier, setTier] = useState('all');
   const [questions, setQuestions] = useState(data);
@@ -274,6 +277,25 @@ export default function QuizBank({
               {q.tier && <span className="tag">{q.tier}</span>}
             </div>
             <div className="qb-actions">
+              {q && (
+                <button
+                  className={`pill ${isBookmarked(`${storageKey}:${q.id}`) ? 'active' : ''}`}
+                  onClick={() =>
+                    toggleBookmark({
+                      itemKey: `${storageKey}:${q.id}`,
+                      source: source || title,
+                      category: q[groupLabelKey],
+                      question: q.question,
+                      options: q.options,
+                      answer: q.answer,
+                      explanation: q.explanation,
+                      statements: q.statements,
+                    })
+                  }
+                >
+                  {isBookmarked(`${storageKey}:${q.id}`) ? 'Saved ★' : 'Bookmark ☆'}
+                </button>
+              )}
               <button className={`pill ${flagged.has(q.id) ? 'active' : ''}`} onClick={toggleFlag}>
                 {flagged.has(q.id) ? 'Flagged' : 'Flag'}
               </button>
