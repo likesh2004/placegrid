@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import QuizBank from '../components/QuizBank';
 import { apiFetch } from '../utils/api';
 import { readSet, writeSet } from '../utils/storage';
-import { downloadFormulaSheet } from '../utils/exportSheets';
+import { downloadFormulaSheet, SHOW_PDF_EXPORT } from '../utils/exportSheets';
 import { useBookmarks } from '../context/BookmarksContext';
 import './Aptitude.css';
 
@@ -92,9 +92,11 @@ export default function Aptitude() {
             {view === 'guides' && (
               <>
                 <span className="muted">{mastered.size}/{topics.length} mastered</span>
-                <button className="btn btn-outline btn-sm" onClick={() => downloadFormulaSheet(topics)}>
-                  Formula PDF
-                </button>
+                {SHOW_PDF_EXPORT && (
+                  <button className="btn btn-outline btn-sm" onClick={() => downloadFormulaSheet(topics)}>
+                    Formula PDF
+                  </button>
+                )}
               </>
             )}
           </div>

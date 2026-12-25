@@ -1,3 +1,6 @@
+// Set to true to show "Export PDF" / "Formula PDF" buttons across the site
+export const SHOW_PDF_EXPORT = false;
+
 const esc = (v) =>
   String(v ?? '')
     .replaceAll('&', '&amp;')

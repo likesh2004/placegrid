@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { readStorage, writeStorage } from '../utils/storage';
 import { shuffleQuestions, formatTime } from '../utils/quiz';
 import { renderText } from '../utils/renderText';
-import { downloadQuestionSheet } from '../utils/exportSheets';
+import { downloadQuestionSheet, SHOW_PDF_EXPORT } from '../utils/exportSheets';
 import { useBookmarks } from '../context/BookmarksContext';
 import './QuizBank.css';
 
@@ -154,9 +154,11 @@ export default function QuizBank({
             <button className="btn btn-outline btn-sm" onClick={() => reset(getPool())}>
               Restart
             </button>
-            <button className="btn btn-outline btn-sm" onClick={() => downloadQuestionSheet(questions, title)}>
-              Export PDF
-            </button>
+            {SHOW_PDF_EXPORT && (
+              <button className="btn btn-outline btn-sm" onClick={() => downloadQuestionSheet(questions, title)}>
+                Export PDF
+              </button>
+            )}
           </div>
         </div>
 

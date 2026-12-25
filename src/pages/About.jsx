@@ -1,3 +1,4 @@
+import { SHOW_PDF_EXPORT } from '../utils/exportSheets';
 import './About.css';
 
 const MODULES = [
@@ -11,7 +12,9 @@ const MODULES = [
 const FAQS = [
   { q: 'Is PLACE/Grid free?', a: 'Yes, it runs completely in your browser with no account required.' },
   { q: 'Is progress saved?', a: 'Yes. Mastered topics, best scores, theme preference, and exam history are stored in localStorage.' },
-  { q: 'How do I save sheets as PDF?', a: 'Click Export PDF inside any module, open the downloaded HTML file, and print to PDF.' },
+  ...(SHOW_PDF_EXPORT
+    ? [{ q: 'How do I save sheets as PDF?', a: 'Click Export PDF inside any module, open the downloaded HTML file, and print to PDF.' }]
+    : []),
 ];
 
 export default function About() {
