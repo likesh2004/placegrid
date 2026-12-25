@@ -3,24 +3,27 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { authClient } from '../utils/authClient';
 import './Login.css';
 
+const OTP_KEY = 'placegrid_otp_pending';
+
+function readPending() {
+  try {
+    return JSON.parse(sessionStorage.getItem(OTP_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
 export default function Login() {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState('email'); // email | otp
-  const [email, setEmail] = useState('');
+  const saved = readPending();
+  const [step, setStep] = useState(saved?.email ? 'otp' : 'email'); // email | otp
+  const [email, setEmail] = useState(saved?.email || '');
   const [otp, setOtp] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [info, setInfo] = useState('');
-
-  if (isPending) {
-    return (
-      <div className="container login-page">
-        <p className="muted">Loading...</p>
-      </div>
-    );
-  }
+  const [info, setInfo] = useState(saved?.email ? `Enter the 6-digit code sent to ${saved.email}.` : '');
 
   if (session?.user) {
     return <Navigate to="/" replace />;
@@ -39,8 +42,10 @@ export default function Login() {
       if (err) {
         setError(err.message || 'Could not send OTP.');
       } else {
+        const cleanEmail = email.trim();
+        try { sessionStorage.setItem(OTP_KEY, JSON.stringify({ email: cleanEmail })); } catch {}
         setStep('otp');
-        setInfo(`A 6-digit code was sent to ${email.trim()}.`);
+        setInfo(`A 6-digit code was sent to ${cleanEmail}.`);
       }
     } catch (err) {
       setError(err.message || 'Network error.');
@@ -61,6 +66,7 @@ export default function Login() {
       if (err) {
         setError(err.message || 'Invalid or expired OTP.');
       } else {
+        try { sessionStorage.removeItem(OTP_KEY); } catch {}
         navigate('/', { replace: true });
       }
     } catch (err) {
@@ -122,7 +128,13 @@ export default function Login() {
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() => { setStep('email'); setOtp(''); setInfo(''); setError(''); }}
+                onClick={() => {
+                  try { sessionStorage.removeItem(OTP_KEY); } catch {}
+                  setStep('email');
+                  setOtp('');
+                  setInfo('');
+                  setError('');
+                }}
               >
                 Change email
               </button>
