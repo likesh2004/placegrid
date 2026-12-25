@@ -49,7 +49,7 @@ export default function Home() {
       num: '04',
       title: 'AI Literacy Studio',
       badge: `${counts.aiLiteracy} MCQs`,
-      desc: 'Practice Bank (100), Core Mock (20), and Hard v2 (20) across 4 AI syllabus pillars.',
+      desc: 'Practice Bank (100), Core Mock (20), Hard v2 (20), and Scenario v3 (20) across 4 AI syllabus pillars.',
       to: '/ai-literacy',
     },
     {

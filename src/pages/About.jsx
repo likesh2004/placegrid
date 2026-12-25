@@ -4,7 +4,7 @@ const MODULES = [
   { title: 'Aptitude Guide', desc: '27 concept guides with formulas and worked examples, plus 155 explained MCQs (55 Core + 100 Hard).' },
   { title: 'Technical Assessment', desc: '100 MCQs across Programming Logic, DSA, Software Engineering, and Modern Engineering.' },
   { title: 'CS Core Fundamentals', desc: '100 explained MCQs covering DBMS & SQL, Operating Systems, Computer Networks, and OOP / System Design.' },
-  { title: 'AI Literacy Studio', desc: '140 MCQs across AI Foundations, Prompting & Tools, RAG & Agents, and Responsible AI.' },
+  { title: 'AI Literacy Studio', desc: '160 MCQs across AI Foundations, Prompting & Tools, RAG & Agents, and Responsible AI.' },
   { title: 'Mock Exam', desc: 'Shuffled Sprint (30m), Half (60m), or Full (90 Qs / 120m) timed mock with calculator and answer review.' },
 ];
 

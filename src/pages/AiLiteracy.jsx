@@ -15,6 +15,7 @@ const SETS = [
   { id: 'bank', label: 'Practice Bank' },
   { id: 'core', label: 'Core Mock' },
   { id: 'hard', label: 'Hard v2' },
+  { id: 'v3', label: 'Scenario v3' },
 ];
 
 export default function AiLiteracy() {
@@ -31,7 +32,7 @@ export default function AiLiteracy() {
   return (
     <QuizBank
       title="AI Literacy Studio"
-      subtitle="140 MCQs combining Practice Bank (100), Core Mock (20), and Hard v2 (20) across 4 pillars."
+      subtitle="160 MCQs combining Practice Bank (100), Core Mock (20), Hard v2 (20), and Scenario v3 (20) across 4 pillars."
       source="AI Literacy"
       data={data}
       storageKey="placegrid_ai_best_scores"
@@ -40,7 +41,7 @@ export default function AiLiteracy() {
       groups={PILLARS}
       tiers={SETS}
       tierKey="set"
-      defaultMinutes={105}
+      defaultMinutes={130}
     />
   );
 }
